@@ -15,7 +15,8 @@
 5. [Phase-by-Phase Implementation Guide](#phase-by-phase-implementation-guide)
 6. [Success Criteria](#success-criteria)
 7. [Risk Mitigation](#risk-mitigation)
-8. [Next Steps](#next-steps)
+8. [Context Management Strategy](#context-management-strategy)
+9. [Next Steps](#next-steps)
 
 ---
 
@@ -902,6 +903,241 @@ func (ve *VisualizationEngine) GenerateDependencyGraph(featureID string) (*DualV
    - [ ] Improvements to OpenSpec identified
    - [ ] Improvements to GigaSwarm identified
    - [ ] Contribution PRs prepared
+
+---
+
+## Context Management Strategy
+
+### Overview
+
+Autocode-Real must handle long-running development sessions without context overflow. We integrate multiple Anthropic context management techniques:
+
+### 1. Claude Agent SDK Integration
+
+**Core Features** (from [Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk)):
+
+- **Compact Feature**: Automatic summarization when context limit approaches
+- **Context Editing**: Automatic removal of stale tool calls/results
+- **Memory Tool**: File-based persistent storage across sessions
+
+**Integration Points**:
+```go
+type ContextManager struct {
+    ssot          *SSOT
+    compactThreshold int     // Trigger at 80% context capacity
+    memoryDir        string   // Persistent storage directory
+}
+
+func (cm *ContextManager) CheckCompaction(currentTokens, maxTokens int) bool {
+    return currentTokens > (maxTokens * cm.compactThreshold / 100)
+}
+
+func (cm *ContextManager) CompactContext(sessionID string) error {
+    // 1. Summarize completed tasks
+    completed := cm.ssot.GetCompletedTasks(sessionID)
+    summary := cm.summarizeTasks(completed)
+
+    // 2. Clear stale tool results
+    cm.ssot.ClearStaleToolResults(sessionID)
+
+    // 3. Store detailed history in memory files
+    cm.writeMemoryFile(sessionID, completed)
+
+    // 4. Update context with compact summary
+    return cm.ssot.UpdateContextSummary(sessionID, summary)
+}
+```
+
+### 2. Prompt Caching Strategy
+
+**Benefits** (from [Prompt Caching docs](https://www.anthropic.com/news/prompt-caching)):
+
+- **90% cost reduction** for cached tokens
+- **85% latency reduction** for long prompts
+- **5-minute TTL** (default) or 1-hour cache (premium)
+
+**Implementation Strategy**:
+
+```go
+type CacheStrategy struct {
+    // Cache breakpoints at strategic locations
+    breakpoints []CacheBreakpoint
+}
+
+type CacheBreakpoint struct {
+    Location string // "system_prompt", "feature_spec", "conversation_history"
+    Priority int    // Higher = more stable, cache first
+}
+
+// Cache structure for API calls
+func (ac *AutocodeClient) BuildCachedPrompt(feature Feature) []Message {
+    return []Message{
+        // 1. System prompt (most stable, always cached)
+        {Role: "system", Content: ac.systemPrompt, CacheControl: "ephemeral"},
+
+        // 2. Feature specification (stable per feature)
+        {Role: "user", Content: feature.PRD, CacheControl: "ephemeral"},
+
+        // 3. Architecture context (stable per feature)
+        {Role: "assistant", Content: feature.ArchitecturePlan},
+
+        // 4. Conversation turns (incremental cache growth)
+        // ... conversation messages without cache control
+
+        // 5. Latest user message
+        {Role: "user", Content: feature.CurrentTask},
+    }
+}
+```
+
+**Multi-Turn Conversation Optimization**:
+- Turn 1: Cache system prompt + feature spec (~5K tokens)
+- Turn 5: Cache grows to include architecture plan (~15K tokens)
+- Turn 10: Cache includes completed task summaries (~20K tokens at 10% cost)
+
+### 3. Atomic Task Decomposition (Context Overflow Prevention)
+
+**Primary Strategy**: Break features into single-file tasks to prevent any single agent interaction from exceeding context limits.
+
+```go
+type AtomicTask struct {
+    ID             string
+    TargetFile     string      // Single file = bounded context
+    ContextPackage *ContextPkg // Isolated, minimal context
+    MaxTokens      int         // Enforcement: reject if context > limit
+}
+
+// Context package is strictly bounded
+type ContextPkg struct {
+    SystemPrompt   string   // ~2K tokens
+    TaskGoal       string   // ~500 tokens
+    FileContent    string   // ~5K tokens (single file)
+    Dependencies   []string // ~1K tokens (interface contracts only)
+    Examples       []string // ~2K tokens (max 3 examples)
+    // Total: ~10.5K tokens << 200K limit
+}
+
+func (ate *AtomicTaskEngine) ValidateContextSize(task AtomicTask) error {
+    estimatedTokens := ate.estimateTokens(task.ContextPackage)
+    if estimatedTokens > task.MaxTokens {
+        return fmt.Errorf("context too large: %d > %d tokens", estimatedTokens, task.MaxTokens)
+    }
+    return nil
+}
+```
+
+### 4. Memory Tool Integration
+
+**File-Based Persistent Storage** (across sessions):
+
+```go
+type MemoryStore struct {
+    baseDir string // e.g., ".autocode/memory"
+}
+
+func (ms *MemoryStore) StoreFeatureContext(featureID string, data FeatureMemory) error {
+    // Store completed task summaries
+    path := filepath.Join(ms.baseDir, featureID, "completed_tasks.json")
+    return ms.writeJSON(path, data.CompletedTasks)
+}
+
+func (ms *MemoryStore) RetrieveContext(featureID string) (FeatureMemory, error) {
+    // Retrieve on session resume
+    path := filepath.Join(ms.baseDir, featureID, "completed_tasks.json")
+    return ms.readJSON(path)
+}
+
+// Example usage in resynthesis
+func (re *ResynthesisEngine) ResumeFeature(featureID string) error {
+    // 1. Load memory from persistent storage
+    memory, err := re.memoryStore.RetrieveContext(featureID)
+    if err != nil {
+        return err
+    }
+
+    // 2. Restore SSOT state
+    re.ssot.RestoreFeatureState(featureID, memory)
+
+    // 3. Continue from last checkpoint
+    return re.Synthesize(featureID)
+}
+```
+
+### 5. Advanced Tool Use (Context-Free Tool Access)
+
+**Integration Strategy** (from [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use)):
+
+- **Tool Search Tool**: Access validation tools without consuming context
+- **Programmatic Tool Calling**: Read/modify files with thousands of lines without context overhead
+
+```go
+// Example: Validation tool registry doesn't consume context
+type ValidationToolRegistry struct {
+    tools map[string]ValidationTool // Thousands of tools registered
+}
+
+// Claude can search and use tools without loading all into context
+func (vtr *ValidationToolRegistry) SearchTools(query string) []ValidationTool {
+    // Return matching tools dynamically
+    // Only selected tool descriptions enter context
+    return vtr.fuzzySearch(query)
+}
+```
+
+### 6. Context Window Expansion
+
+**Leverage Extended Context** (from [Context Windows docs](https://platform.claude.com/docs/en/build-with-claude/context-windows)):
+
+- **Planning Agent (Opus)**: Use 200K-400K context for full PRD + architecture review
+- **Atomic Task Agent (Sonnet/Haiku)**: Use 10-20K context (single file + interfaces)
+- **Debugging Agent (Gemini)**: Use 1M+ context for full codebase analysis
+
+```go
+type AgentTierConfig struct {
+    Tier         AgentTier
+    Model        Model
+    ContextLimit int
+}
+
+var AgentConfigs = []AgentTierConfig{
+    {Tier: Planning, Model: Opus, ContextLimit: 400_000},
+    {Tier: Orchestration, Model: Sonnet, ContextLimit: 200_000},
+    {Tier: Execution, Model: Haiku, ContextLimit: 200_000},
+    {Tier: Debugging, Model: Gemini, ContextLimit: 1_000_000},
+}
+```
+
+### Implementation Priority
+
+**Phase 1 (MVP)**:
+1. ✅ Atomic task decomposition (context overflow prevention)
+2. ✅ Prompt caching for system prompts and feature specs
+3. ✅ Memory tool for persistent storage
+
+**Phase 2 (Optimization)**:
+4. ⬜ Compact feature integration (automatic summarization)
+5. ⬜ Context editing (stale tool result removal)
+6. ⬜ Advanced tool use (Tool Search Tool)
+
+**Phase 3 (Enterprise)**:
+7. ⬜ 1-hour cache TTL (premium feature)
+8. ⬜ Multi-session context sharing (team collaboration)
+
+### Success Metrics
+
+- **Context overflow rate**: <0.1% of tasks
+- **Cache hit rate**: >90% for system prompts
+- **Token cost reduction**: >80% via caching
+- **Latency reduction**: >70% for cached prompts
+- **Session resume success**: >99% of interrupted sessions
+
+### References
+
+- [Prompt Caching with Claude](https://www.anthropic.com/news/prompt-caching)
+- [Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk)
+- [Context Windows Documentation](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use)
+- [Managing Context on Claude Developer Platform](https://www.anthropic.com/news/context-management)
 
 ---
 
