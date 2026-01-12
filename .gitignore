@@ -48,3 +48,7 @@ temp/
 # Cleanup/Remediation documentation (contains proprietary references)
 REMEDIATION-COMPLETE.md
 SEPARATION-AND-ATTRIBUTION-PLAN.md
+# GNU Global tags
+GPATH
+GRTAGS
+GTAGS
