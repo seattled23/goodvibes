@@ -1143,18 +1143,25 @@ var AgentConfigs = []AgentTierConfig{
 
 ## Appendix: Related Documents
 
+### Core Planning Documents
 - [SYSTEM_SCHEMA_V2.md](architecture/SYSTEM_SCHEMA_V2.md) - Detailed architecture
 - [SOURCE_CODE_MAPPING.md](SOURCE_CODE_MAPPING.md) - Component source mapping
 - [OPEN_SOURCE_RESEARCH.md](OPEN_SOURCE_RESEARCH.md) - External project analysis
 - [GIGASWARM_ANALYSIS.md](GIGASWARM_ANALYSIS.md) - GigaSwarm integration strategy
+- [ANTHROPIC_CONTEXT_TOOLS.md](ANTHROPIC_CONTEXT_TOOLS.md) - Context management reference
+
+### Implementation Guides
 - [guides/00-PHASE-0-BOOTSTRAP.md](guides/00-PHASE-0-BOOTSTRAP.md) - Phase 0 guide
 - [guides/01-extract-openspec-core.md](guides/01-extract-openspec-core.md) - Phase 1 guide
 - [guides/02-build-ssot-schema.md](guides/02-build-ssot-schema.md) - Phase 2 guide
-- [guides/03-wire-odd-odin.md](guides/03-wire-odd-odin.md) - Phase 3 guide (outdated)
-- [guides/04-agent-task-generation.md](guides/04-agent-task-generation.md) - Phase 4 guide (outdated)
-- [guides/05-proof-of-concept.md](guides/05-proof-of-concept.md) - Phase 6 guide (outdated)
 
-**Note:** Guides 03-05 need updating to reflect V2 scope expansion.
+### Archived Guides (Superseded by V2)
+- [archive/00-MASTER-PLAN.md.old](archive/00-MASTER-PLAN.md.old) - Original master plan
+- [archive/03-wire-odd-odin.md.old](archive/03-wire-odd-odin.md.old) - Phase 3 guide (outdated)
+- [archive/04-agent-task-generation.md.old](archive/04-agent-task-generation.md.old) - Phase 4 guide (outdated)
+- [archive/05-proof-of-concept.md.old](archive/05-proof-of-concept.md.old) - Phase 6 guide (outdated)
+
+**Note:** Guides for Phases 3-6 need creation based on V2 scope expansion.
 
 ---
 
