@@ -1,0 +1,50 @@
+# Binaries
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Coverage
+*.out
+coverage.html
+
+# Go workspace files
+go.work
+go.work.sum
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SSOT databases (POC/dev only)
+*.db
+*.db-shm
+*.db-wal
+ssot.db*
+poc.db*
+
+# Task files (generated)
+tasks/*.json
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+
+# Cleanup/Remediation documentation (contains proprietary references)
+REMEDIATION-COMPLETE.md
+SEPARATION-AND-ATTRIBUTION-PLAN.md

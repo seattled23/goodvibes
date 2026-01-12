@@ -1,0 +1,61 @@
+MIT License
+
+Copyright (c) 2026 seattled23 and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Attribution
+
+This project includes concepts and patterns inspired by or derived from:
+
+### OpenSpec (Original)
+- Repository: [Original OpenSpec repo URL - to be added]
+- License: [Original license]
+- Original Authors: [To be credited]
+- Used under terms of original license
+
+Portions of the orchestration system (TaskGraph, DecisionEngine, Registry, Cache)
+are generalized and adapted from the OpenSpec project. The original OpenSpec code
+was designed for API specification validation. This project extends those concepts
+to create a universal artifact orchestration system.
+
+### Improvements Made to OpenSpec
+The following enhancements were made to the original OpenSpec concepts and will be
+contributed back to the upstream project:
+
+1. **Artifact-Agnostic Design**: Generalized from API-spec-specific to universal artifact types
+2. **State Machine**: Added formal state transitions (pending→in_progress→completed→validated)
+3. **SSOT Integration**: Connected orchestration to persistent database truth
+4. **Validation Logging**: Automatic validation result persistence
+5. **Task Generation**: Auto-generation of agent tasks from orchestration graph
+
+These improvements are offered back to the OpenSpec community under the same license
+terms as the original project.
+
+### Silent Drift Project
+Some code was initially developed as part of the Silent Drift API observability platform
+(https://github.com/seattled23/silent-drift) and has been extracted and generalized
+for this universal SSOT system.
+
+---
+
+If you use this software in your project, we'd appreciate attribution, but it's not required.
+If you improve upon this work, consider contributing back to the community!
