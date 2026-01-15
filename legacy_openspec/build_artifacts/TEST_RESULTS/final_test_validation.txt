@@ -1,0 +1,311 @@
+=== RUN   TestAggregateReportsAndConflicts
+=== PAUSE TestAggregateReportsAndConflicts
+=== RUN   TestFileSystemCache
+    cache_phase2_test.go:12: starting TestFileSystemCache
+    cache_phase2_test.go:15: tempdir created: /tmp/cachetest2545916699
+    cache_phase2_test.go:23: creating instruction file: /tmp/cachetest2545916699/mock-agent.instructions.md
+    cache_phase2_test.go:27: creating filesystem cache at: /tmp/cachetest2545916699
+    cache_phase2_test.go:37: saving report to cache for agent mock-agent
+    cache_phase2_test.go:40: loading report from cache for agent mock-agent
+    cache_phase2_test.go:48: updating instruction file to invalidate cache
+    cache_phase2_test.go:17: cleaning up tempdir: /tmp/cachetest2545916699
+--- PASS: TestFileSystemCache (0.01s)
+=== RUN   TestMakeApprovalDecision_DefaultThresholds
+=== PAUSE TestMakeApprovalDecision_DefaultThresholds
+=== RUN   TestValidateDecision
+=== PAUSE TestValidateDecision
+=== RUN   TestMakeApprovalDecisionPaths
+--- PASS: TestMakeApprovalDecisionPaths (0.00s)
+=== RUN   TestReviewRecursiveMaxIterations
+--- PASS: TestReviewRecursiveMaxIterations (0.00s)
+=== RUN   TestParseAgentOutputMalformed
+--- PASS: TestParseAgentOutputMalformed (0.00s)
+=== RUN   TestExecuteAgentCaching
+--- PASS: TestExecuteAgentCaching (0.00s)
+=== RUN   TestOrchestratorIdempotencySequential
+=== PAUSE TestOrchestratorIdempotencySequential
+=== RUN   TestOrchestratorIdempotencyParallel
+=== PAUSE TestOrchestratorIdempotencyParallel
+=== RUN   TestOrchestratorReviewSequential
+--- PASS: TestOrchestratorReviewSequential (0.01s)
+=== RUN   TestOrchestratorReviewParallel
+--- PASS: TestOrchestratorReviewParallel (0.00s)
+=== RUN   TestOrchestratorSelectAgents
+=== RUN   TestOrchestratorSelectAgents/all_agents_when_empty_list
+=== RUN   TestOrchestratorSelectAgents/specific_agents
+=== RUN   TestOrchestratorSelectAgents/nonexistent_agent
+--- PASS: TestOrchestratorSelectAgents (0.00s)
+    --- PASS: TestOrchestratorSelectAgents/all_agents_when_empty_list (0.00s)
+    --- PASS: TestOrchestratorSelectAgents/specific_agents (0.00s)
+    --- PASS: TestOrchestratorSelectAgents/nonexistent_agent (0.00s)
+=== RUN   TestOrchestratorRecursiveReview
+--- PASS: TestOrchestratorRecursiveReview (0.00s)
+=== RUN   TestOrchestratorDetectSelfReview
+=== RUN   TestOrchestratorDetectSelfReview/add-review-agent-system
+=== RUN   TestOrchestratorDetectSelfReview/add-other-change
+=== RUN   TestOrchestratorDetectSelfReview/some-other-id
+--- PASS: TestOrchestratorDetectSelfReview (0.00s)
+    --- PASS: TestOrchestratorDetectSelfReview/add-review-agent-system (0.00s)
+    --- PASS: TestOrchestratorDetectSelfReview/add-other-change (0.00s)
+    --- PASS: TestOrchestratorDetectSelfReview/some-other-id (0.00s)
+=== RUN   TestRecursiveResultToMarkdown
+--- PASS: TestRecursiveResultToMarkdown (0.00s)
+=== RUN   TestOrchestratorRecursiveNoImprovement
+--- PASS: TestOrchestratorRecursiveNoImprovement (0.00s)
+=== RUN   TestOrchestratorRecursiveMaxIterations
+--- PASS: TestOrchestratorRecursiveMaxIterations (0.00s)
+=== RUN   TestOrchestratorRecursiveConvergence
+--- PASS: TestOrchestratorRecursiveConvergence (0.00s)
+=== RUN   TestRegistryBasic
+=== PAUSE TestRegistryBasic
+=== RUN   TestReportCreation
+--- PASS: TestReportCreation (0.00s)
+=== RUN   TestAddFinding
+--- PASS: TestAddFinding (0.00s)
+=== RUN   TestCountsBySeverity
+--- PASS: TestCountsBySeverity (0.00s)
+=== RUN   TestCalculateScore
+=== RUN   TestCalculateScore/no_findings
+=== RUN   TestCalculateScore/only_low
+=== RUN   TestCalculateScore/critical_blocks
+=== RUN   TestCalculateScore/mixed_findings
+--- PASS: TestCalculateScore (0.00s)
+    --- PASS: TestCalculateScore/no_findings (0.00s)
+    --- PASS: TestCalculateScore/only_low (0.00s)
+    --- PASS: TestCalculateScore/critical_blocks (0.00s)
+    --- PASS: TestCalculateScore/mixed_findings (0.00s)
+=== RUN   TestDetermineStatus
+=== RUN   TestDetermineStatus/approved_-_no_findings
+=== RUN   TestDetermineStatus/blocked_-_one_critical
+=== RUN   TestDetermineStatus/conditional_-_two_high_(score=60)
+=== RUN   TestDetermineStatus/blocked_-_critical_wins_over_high
+--- PASS: TestDetermineStatus (0.00s)
+    --- PASS: TestDetermineStatus/approved_-_no_findings (0.00s)
+    --- PASS: TestDetermineStatus/blocked_-_one_critical (0.00s)
+    --- PASS: TestDetermineStatus/conditional_-_two_high_(score=60) (0.00s)
+    --- PASS: TestDetermineStatus/blocked_-_critical_wins_over_high (0.00s)
+=== RUN   TestReportToJSON
+--- PASS: TestReportToJSON (0.00s)
+=== RUN   TestReportToMarkdown
+--- PASS: TestReportToMarkdown (0.00s)
+=== RUN   TestConsolidatedReportCreation
+--- PASS: TestConsolidatedReportCreation (0.00s)
+=== RUN   TestConsolidatedReportAddReport
+--- PASS: TestConsolidatedReportAddReport (0.00s)
+=== RUN   TestConsolidatedReportMultipleAgents
+--- PASS: TestConsolidatedReportMultipleAgents (0.00s)
+=== RUN   TestConsolidatedReportStatus
+=== RUN   TestConsolidatedReportStatus/all_pass
+=== RUN   TestConsolidatedReportStatus/one_critical
+=== RUN   TestConsolidatedReportStatus/two_high_only_(score=60,_conditional)
+--- PASS: TestConsolidatedReportStatus (0.00s)
+    --- PASS: TestConsolidatedReportStatus/all_pass (0.00s)
+    --- PASS: TestConsolidatedReportStatus/one_critical (0.00s)
+    --- PASS: TestConsolidatedReportStatus/two_high_only_(score=60,_conditional) (0.00s)
+=== RUN   TestConsolidatedReportMarkdown
+--- PASS: TestConsolidatedReportMarkdown (0.00s)
+=== RUN   TestSeverityStringAndWeight
+=== PAUSE TestSeverityStringAndWeight
+=== RUN   TestParseSeverity
+=== PAUSE TestParseSeverity
+=== RUN   TestSeverityCountsScoreAndStatus
+=== PAUSE TestSeverityCountsScoreAndStatus
+=== RUN   TestOrchestrator_MinimalSpecApproved
+    minimal_spec_test.go:55: orchestrator review failed: failed to run agents: agent requirements-completeness failed: agent requirements-completeness execution failed: failed to load instruction file openspec/review-agents/requirements-completeness.instructions.md: open openspec/review-agents/requirements-completeness.instructions.md: no such file or directory
+--- FAIL: TestOrchestrator_MinimalSpecApproved (0.01s)
+=== CONT  TestAggregateReportsAndConflicts
+--- PASS: TestAggregateReportsAndConflicts (0.00s)
+=== CONT  TestSeverityCountsScoreAndStatus
+--- PASS: TestSeverityCountsScoreAndStatus (0.00s)
+=== CONT  TestParseSeverity
+--- PASS: TestParseSeverity (0.00s)
+=== CONT  TestSeverityStringAndWeight
+--- PASS: TestSeverityStringAndWeight (0.00s)
+=== CONT  TestRegistryBasic
+--- PASS: TestRegistryBasic (0.00s)
+=== CONT  TestOrchestratorIdempotencyParallel
+=== CONT  TestOrchestratorIdempotencySequential
+--- PASS: TestOrchestratorIdempotencySequential (0.00s)
+=== CONT  TestValidateDecision
+--- PASS: TestValidateDecision (0.00s)
+=== CONT  TestMakeApprovalDecision_DefaultThresholds
+--- PASS: TestMakeApprovalDecision_DefaultThresholds (0.00s)
+--- PASS: TestOrchestratorIdempotencyParallel (0.00s)
+FAIL
+FAIL	github.com/drift-guard/core/pkg/review	0.098s
+=== RUN   TestGapAnalysisAgent_NilContext
+    agents_edge_extended_test.go:22: Agent gracefully handles nil context, returned report with 1 findings
+--- PASS: TestGapAnalysisAgent_NilContext (0.00s)
+=== RUN   TestGapAnalysisAgent_EmptyChangeID
+    agents_edge_extended_test.go:38: Agent gracefully handles empty change ID, found 1 issues
+--- PASS: TestGapAnalysisAgent_EmptyChangeID (0.00s)
+=== RUN   TestGapAnalysisAgent_NonexistentPath
+    agents_edge_extended_test.go:53: Correctly identified missing proposal file as finding
+--- PASS: TestGapAnalysisAgent_NonexistentPath (0.00s)
+=== RUN   TestRequirementsCompletenessAgent_MissingFiles
+--- PASS: TestRequirementsCompletenessAgent_MissingFiles (0.00s)
+=== RUN   TestArchitectureValidation_ContextCancellation
+--- PASS: TestArchitectureValidation_ContextCancellation (0.00s)
+=== RUN   TestIntegrationPointsAgent_LargeChangeID
+--- PASS: TestIntegrationPointsAgent_LargeChangeID (0.01s)
+=== RUN   TestCapabilityCoverageAgent_InvalidJSON
+    agents_edge_extended_test.go:139: Agent handled malformed JSON with report score: 100
+--- PASS: TestCapabilityCoverageAgent_InvalidJSON (0.02s)
+=== RUN   TestUserExperienceAgent_SpecialCharacters
+--- PASS: TestUserExperienceAgent_SpecialCharacters (0.02s)
+=== RUN   TestReport_DetermineStatus
+=== RUN   TestReport_DetermineStatus/no_issues
+    agents_edge_extended_test.go:206: Report with 0 findings has status: APPROVED
+=== RUN   TestReport_DetermineStatus/high_findings_only
+    agents_edge_extended_test.go:206: Report with 2 findings has status: NEEDS_WORK
+=== RUN   TestReport_DetermineStatus/critical_findings
+    agents_edge_extended_test.go:206: Report with 1 findings has status: BLOCKED
+--- PASS: TestReport_DetermineStatus (0.00s)
+    --- PASS: TestReport_DetermineStatus/no_issues (0.00s)
+    --- PASS: TestReport_DetermineStatus/high_findings_only (0.00s)
+    --- PASS: TestReport_DetermineStatus/critical_findings (0.00s)
+=== RUN   TestSeverity_ParseSeverity
+=== RUN   TestSeverity_ParseSeverity/LOW
+=== RUN   TestSeverity_ParseSeverity/MEDIUM
+=== RUN   TestSeverity_ParseSeverity/HIGH
+=== RUN   TestSeverity_ParseSeverity/CRITICAL
+=== RUN   TestSeverity_ParseSeverity/low
+=== RUN   TestSeverity_ParseSeverity/INVALID
+=== RUN   TestSeverity_ParseSeverity/#00
+--- PASS: TestSeverity_ParseSeverity (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/LOW (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/MEDIUM (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/HIGH (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/CRITICAL (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/low (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/INVALID (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/#00 (0.00s)
+=== RUN   TestGapAnalysisAgent_Idempotency
+--- PASS: TestGapAnalysisAgent_Idempotency (0.02s)
+=== RUN   TestRequirementsCompleteness_Idempotency
+--- PASS: TestRequirementsCompleteness_Idempotency (0.01s)
+=== RUN   TestArchitectureValidation_Idempotency
+--- PASS: TestArchitectureValidation_Idempotency (0.02s)
+=== RUN   TestIntegrationPoints_Idempotency
+--- PASS: TestIntegrationPoints_Idempotency (0.02s)
+=== RUN   TestCapabilityCoverage_Idempotency
+--- PASS: TestCapabilityCoverage_Idempotency (0.02s)
+=== RUN   TestUserExperience_Idempotency
+--- PASS: TestUserExperience_Idempotency (0.01s)
+=== RUN   TestGapAnalysisAgent_Review
+=== RUN   TestGapAnalysisAgent_Review/missing_change_directory
+=== RUN   TestGapAnalysisAgent_Review/missing_proposal_file
+=== RUN   TestGapAnalysisAgent_Review/missing_design_file
+=== RUN   TestGapAnalysisAgent_Review/missing_tasks_file
+=== RUN   TestGapAnalysisAgent_Review/complete_change
+--- PASS: TestGapAnalysisAgent_Review (0.06s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_change_directory (0.00s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_proposal_file (0.01s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_design_file (0.01s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_tasks_file (0.01s)
+    --- PASS: TestGapAnalysisAgent_Review/complete_change (0.01s)
+=== RUN   TestGapAnalysisAgent_Name
+--- PASS: TestGapAnalysisAgent_Name (0.00s)
+=== RUN   TestGapAnalysisAgent_Description
+--- PASS: TestGapAnalysisAgent_Description (0.00s)
+=== RUN   TestCapabilityCoverageAgent_Review
+=== RUN   TestCapabilityCoverageAgent_Review/basic_review
+=== RUN   TestCapabilityCoverageAgent_Review/empty_change_id
+--- PASS: TestCapabilityCoverageAgent_Review (0.00s)
+    --- PASS: TestCapabilityCoverageAgent_Review/basic_review (0.00s)
+    --- PASS: TestCapabilityCoverageAgent_Review/empty_change_id (0.00s)
+=== RUN   TestRequirementsCompletenessAgent_Review
+--- PASS: TestRequirementsCompletenessAgent_Review (0.00s)
+=== RUN   TestArchitectureValidationAgent_Review
+--- PASS: TestArchitectureValidationAgent_Review (0.00s)
+=== RUN   TestIntegrationPointsAgent_Review
+--- PASS: TestIntegrationPointsAgent_Review (0.00s)
+=== RUN   TestUserExperienceAgent_Review
+--- PASS: TestUserExperienceAgent_Review (0.00s)
+=== RUN   TestAllAgents_Implement_ReviewAgent
+=== RUN   TestAllAgents_Implement_ReviewAgent/gap-analysis
+=== RUN   TestAllAgents_Implement_ReviewAgent/capability-coverage
+=== RUN   TestAllAgents_Implement_ReviewAgent/requirements-completeness
+=== RUN   TestAllAgents_Implement_ReviewAgent/architecture-validation
+=== RUN   TestAllAgents_Implement_ReviewAgent/integration-points
+=== RUN   TestAllAgents_Implement_ReviewAgent/user-experience
+--- PASS: TestAllAgents_Implement_ReviewAgent (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/gap-analysis (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/capability-coverage (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/requirements-completeness (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/architecture-validation (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/integration-points (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/user-experience (0.00s)
+=== RUN   TestGapAnalysisAgent_ProposalChecks
+--- PASS: TestGapAnalysisAgent_ProposalChecks (0.01s)
+=== RUN   TestGapAnalysisAgent_ConcurrentReviews
+--- PASS: TestGapAnalysisAgent_ConcurrentReviews (0.00s)
+=== RUN   TestAgentContextCancellation
+--- PASS: TestAgentContextCancellation (0.00s)
+=== RUN   TestCapabilityCoverageAgent_CoversFeatures
+--- PASS: TestCapabilityCoverageAgent_CoversFeatures (0.01s)
+=== RUN   TestRequirementsCompletenessAgent_EARSValidation
+--- PASS: TestRequirementsCompletenessAgent_EARSValidation (0.01s)
+=== RUN   TestArchitectureValidationAgent_Inconsistency
+--- PASS: TestArchitectureValidationAgent_Inconsistency (0.02s)
+=== RUN   TestIntegrationPointsAgent_MissingContracts
+--- PASS: TestIntegrationPointsAgent_MissingContracts (0.01s)
+=== RUN   TestUserExperienceAgent_CLIConsistency
+--- PASS: TestUserExperienceAgent_CLIConsistency (0.00s)
+=== RUN   TestCapabilityCoverageAgent_OrphanAndCircularDeps
+--- PASS: TestCapabilityCoverageAgent_OrphanAndCircularDeps (0.03s)
+=== RUN   TestRequirementsCompletenessAgent_VagueAndWeakVerbs
+--- PASS: TestRequirementsCompletenessAgent_VagueAndWeakVerbs (0.01s)
+=== RUN   TestIntegrationPointsAgent_ExternalAndManyDeps
+--- PASS: TestIntegrationPointsAgent_ExternalAndManyDeps (0.01s)
+=== RUN   TestExtractFeaturesFromContent
+--- PASS: TestExtractFeaturesFromContent (0.00s)
+=== RUN   TestMapSpecsToFeatures_ScenarioCompleteness
+--- PASS: TestMapSpecsToFeatures_ScenarioCompleteness (0.01s)
+=== RUN   TestAnalyzeDependenciesLibExtraction
+--- PASS: TestAnalyzeDependenciesLibExtraction (0.01s)
+=== RUN   TestCheckDataFlowLowFindings
+--- PASS: TestCheckDataFlowLowFindings (0.02s)
+=== RUN   TestCapabilityCoverageAgent_SpecNoRequirements
+--- PASS: TestCapabilityCoverageAgent_SpecNoRequirements (0.01s)
+=== RUN   TestRequirementsCompletenessAgent_MissingScenario
+--- PASS: TestRequirementsCompletenessAgent_MissingScenario (0.01s)
+=== RUN   TestRequirementsCompleteness_TruncatedProposal
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/gap-analysis.instructions.md: open openspec/review-agents/gap-analysis.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/capability-coverage.instructions.md: open openspec/review-agents/capability-coverage.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/requirements-completeness.instructions.md: open openspec/review-agents/requirements-completeness.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/architecture-validation.instructions.md: open openspec/review-agents/architecture-validation.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/integration-points.instructions.md: open openspec/review-agents/integration-points.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/user-experience.instructions.md: open openspec/review-agents/user-experience.instructions.md: no such file or directory
+    agents_edgecases_test.go:79: orchestrator review failed: failed to run agents: agent requirements-completeness failed: agent requirements-completeness execution failed: failed to load instruction file openspec/review-agents/requirements-completeness.instructions.md: open openspec/review-agents/requirements-completeness.instructions.md: no such file or directory
+--- FAIL: TestRequirementsCompleteness_TruncatedProposal (0.02s)
+=== RUN   TestRequirementsCompleteness_MalformedSpec
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/gap-analysis.instructions.md: open openspec/review-agents/gap-analysis.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/capability-coverage.instructions.md: open openspec/review-agents/capability-coverage.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/requirements-completeness.instructions.md: open openspec/review-agents/requirements-completeness.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/architecture-validation.instructions.md: open openspec/review-agents/architecture-validation.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/integration-points.instructions.md: open openspec/review-agents/integration-points.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/user-experience.instructions.md: open openspec/review-agents/user-experience.instructions.md: no such file or directory
+    agents_edgecases_test.go:114: orchestrator review failed: failed to run agents: agent capability-coverage failed: agent capability-coverage execution failed: failed to load instruction file openspec/review-agents/capability-coverage.instructions.md: open openspec/review-agents/capability-coverage.instructions.md: no such file or directory
+--- FAIL: TestRequirementsCompleteness_MalformedSpec (0.02s)
+=== RUN   TestCapabilityCoverage_LargeNumberOfRequirements
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/gap-analysis.instructions.md: open openspec/review-agents/gap-analysis.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/capability-coverage.instructions.md: open openspec/review-agents/capability-coverage.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/requirements-completeness.instructions.md: open openspec/review-agents/requirements-completeness.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/architecture-validation.instructions.md: open openspec/review-agents/architecture-validation.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/integration-points.instructions.md: open openspec/review-agents/integration-points.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/user-experience.instructions.md: open openspec/review-agents/user-experience.instructions.md: no such file or directory
+    agents_edgecases_test.go:151: orchestrator review failed: failed to run agents: agent capability-coverage failed: agent capability-coverage execution failed: failed to load instruction file openspec/review-agents/capability-coverage.instructions.md: open openspec/review-agents/capability-coverage.instructions.md: no such file or directory
+--- FAIL: TestCapabilityCoverage_LargeNumberOfRequirements (0.02s)
+=== RUN   TestArchitectureValidation_MisalignedDesign
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/gap-analysis.instructions.md: open openspec/review-agents/gap-analysis.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/capability-coverage.instructions.md: open openspec/review-agents/capability-coverage.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/requirements-completeness.instructions.md: open openspec/review-agents/requirements-completeness.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/architecture-validation.instructions.md: open openspec/review-agents/architecture-validation.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/integration-points.instructions.md: open openspec/review-agents/integration-points.instructions.md: no such file or directory
+    agents_edgecases_test.go:40: warning: could not open openspec/review-agents/user-experience.instructions.md: open openspec/review-agents/user-experience.instructions.md: no such file or directory
+    agents_edgecases_test.go:185: orchestrator review failed: failed to run agents: agent architecture-validation failed: agent architecture-validation execution failed: failed to load instruction file openspec/review-agents/architecture-validation.instructions.md: open openspec/review-agents/architecture-validation.instructions.md: no such file or directory
+--- FAIL: TestArchitectureValidation_MisalignedDesign (0.02s)
+FAIL
+FAIL	github.com/drift-guard/core/pkg/review/agents	0.472s
+FAIL

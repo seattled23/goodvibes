@@ -1,19 +1,19 @@
-# Open Source Research: Relevant Projects for Autocode-Real
+# Open Source Research: Relevant Projects for Goodvibes
 
 **Created:** 2026-01-12
-**Purpose:** Identify open source projects that address autocode-real requirements
+**Purpose:** Identify open source projects that address goodvibes requirements
 **Status:** Research Complete
 
 ---
 
 ## Executive Summary
 
-Research into existing open source solutions reveals several projects that align with autocode-real's vision of autonomous development engines. Key findings:
+Research into existing open source solutions reveals several projects that align with goodvibes's vision of autonomous development engines. Key findings:
 
 1. **Agent Orchestration:** LangGraph, CrewAI, and Strands Agents provide mature frameworks
 2. **DAG Workflow Engines:** FormAgent/agent-workflow and AgenticTrading implement dynamic DAG execution
 3. **SSOT Solutions:** Nautobot SSoT App provides development-focused single source of truth
-4. **Gap Analysis:** No existing tool combines all autocode-real features (atomic decomposition + multi-tier agents + dual-view docs)
+4. **Gap Analysis:** No existing tool combines all goodvibes features (atomic decomposition + multi-tier agents + dual-view docs)
 
 ---
 
@@ -299,7 +299,7 @@ Research into existing open source solutions reveals several projects that align
 
 ### Critical Gaps
 
-| Feature | LangGraph | CrewAI | FormAgent | Nautobot | **Autocode-Real** |
+| Feature | LangGraph | CrewAI | FormAgent | Nautobot | **Goodvibes** |
 |---------|-----------|--------|-----------|----------|-------------------|
 | **Atomic Task Decomposition** | ❌ | ❌ | ❌ | ❌ | ✅ |
 | **Multi-Tier Agents (Opus/Sonnet/Haiku/Gemini)** | ❌ | ❌ | ❌ | ❌ | ✅ |
@@ -313,7 +313,7 @@ Research into existing open source solutions reveals several projects that align
 
 ### Unique Value Proposition
 
-**Autocode-Real is the ONLY tool that combines:**
+**Goodvibes is the ONLY tool that combines:**
 1. Atomic task decomposition for context overflow prevention
 2. Multi-tier agent orchestration with model-specific assignment
 3. Resynthesis protocol for merging atomic outputs

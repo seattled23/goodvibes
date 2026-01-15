@@ -1,4 +1,4 @@
-# Autocode-Real: Comprehensive Master Plan
+# Goodvibes: Comprehensive Master Plan
 
 **Created:** 2026-01-12
 **Version:** 2.0 (Autonomous Development Engine)
@@ -24,7 +24,7 @@
 
 ### Vision
 
-**Autocode-Real V2** is an **autonomous development engine** that handles the entire software lifecycle from PRD to production code, with zero context overflow and 100% documentation accuracy.
+**Goodvibes V2** is an **autonomous development engine** that handles the entire software lifecycle from PRD to production code, with zero context overflow and 100% documentation accuracy.
 
 ### Core Innovations
 
@@ -37,7 +37,7 @@
 
 ### Unique Value Proposition
 
-**Autocode-Real is the ONLY tool that combines:**
+**Goodvibes is the ONLY tool that combines:**
 - Atomic task decomposition for context overflow prevention
 - Multi-tier agent orchestration with model-specific assignment (Opus/Sonnet/Haiku/Gemini)
 - Resynthesis protocol for merging atomic outputs
@@ -910,7 +910,7 @@ func (ve *VisualizationEngine) GenerateDependencyGraph(featureID string) (*DualV
 
 ### Overview
 
-Autocode-Real must handle long-running development sessions without context overflow. We integrate multiple Anthropic context management techniques:
+Goodvibes must handle long-running development sessions without context overflow. We integrate multiple Anthropic context management techniques:
 
 ### 1. Claude Agent SDK Integration
 
@@ -1149,6 +1149,7 @@ var AgentConfigs = []AgentTierConfig{
 - [OPEN_SOURCE_RESEARCH.md](OPEN_SOURCE_RESEARCH.md) - External project analysis
 - [GIGASWARM_ANALYSIS.md](GIGASWARM_ANALYSIS.md) - GigaSwarm integration strategy
 - [ANTHROPIC_CONTEXT_TOOLS.md](ANTHROPIC_CONTEXT_TOOLS.md) - Context management reference
+- [KNOWN_ISSUES.md](KNOWN_ISSUES.md) - Active technical debt and hardening roadmap
 
 ### Implementation Guides
 - [guides/00-PHASE-0-BOOTSTRAP.md](guides/00-PHASE-0-BOOTSTRAP.md) - Phase 0 guide

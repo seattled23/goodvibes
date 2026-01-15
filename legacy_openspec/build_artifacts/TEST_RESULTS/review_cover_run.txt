@@ -1,0 +1,68 @@
+=== RUN   TestAggregateReportsAndConflicts
+=== PAUSE TestAggregateReportsAndConflicts
+=== RUN   TestFileSystemCache
+    cache_phase2_test.go:12: starting TestFileSystemCache
+    cache_phase2_test.go:15: tempdir created: /tmp/cachetest2092713348
+    cache_phase2_test.go:23: creating instruction file: /tmp/cachetest2092713348/mock-agent.instructions.md
+    cache_phase2_test.go:27: creating filesystem cache at: /tmp/cachetest2092713348
+    cache_phase2_test.go:37: saving report to cache for agent mock-agent
+DEBUG: SaveCached start for agent mock-agent
+DEBUG: SaveCached wrote file /tmp/cachetest2092713348/.review-cache/agents/mock-agent-b19f8edae2ee6c22.json
+coverage: 7.4% of statements
+panic: test timed out after 10m0s
+	running tests:
+		TestFileSystemCache (10m0s)
+
+goroutine 8 [running]:
+testing.(*M).startAlarm.func1()
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:2484 +0x394
+created by time.goFunc
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/time/sleep.go:215 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc0000036c0, {0x61128f?, 0xc000078b30?}, 0x621368)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1859 +0x431
+testing.runTests.func1(0xc0000036c0)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:2279 +0x37
+testing.tRunner(0xc0000036c0, 0xc000078c70)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1792 +0xf4
+testing.runTests(0xc00000e0d8, {0x79e120, 0x24, 0x24}, {0x7a3cc0?, 0x7?, 0x7a2b40?})
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:2277 +0x4b4
+testing.(*M).Run(0xc00007c280)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:2142 +0x64a
+main.main()
+	_testmain.go:127 +0x9b
+
+goroutine 6 [chan receive]:
+testing.(*T).Parallel(0xc000003880)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1577 +0x225
+github.com/drift-guard/core/pkg/review.TestAggregateReportsAndConflicts(0xc000003880)
+	/home/swarm/silent-drift/pkg/review/aggregator_phase2_test.go:27 +0x2a
+testing.tRunner(0xc000003880, 0x621318)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1792 +0xf4
+created by testing.(*T).Run in goroutine 1
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1851 +0x413
+
+goroutine 7 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0xc000137b70?, 0xa0?, 0x4e6d05?)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/runtime/sema.go:95 +0x25
+internal/sync.(*Mutex).lockSlow(0xc0000322b8)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/internal/sync/mutex.go:149 +0x15d
+internal/sync.(*Mutex).Lock(...)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/internal/sync/mutex.go:70
+sync.(*Mutex).Lock(...)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/sync/mutex.go:46
+github.com/drift-guard/core/pkg/review.(*FileSystemCache).readHashTracking(0xc0000322a0)
+	/home/swarm/silent-drift/pkg/review/cache_phase2.go:261 +0xf9
+github.com/drift-guard/core/pkg/review.(*FileSystemCache).updateHashTracking(0xc0000322a0, {0x60e359, 0xa}, {0xc00001a3c0, 0x40})
+	/home/swarm/silent-drift/pkg/review/cache_phase2.go:239 +0x133
+github.com/drift-guard/core/pkg/review.(*FileSystemCache).SaveCached(0xc0000322a0, {0x60e359, 0xa}, {0xc00001a200, 0x33}, 0xc000114210)
+	/home/swarm/silent-drift/pkg/review/cache_phase2.go:135 +0x416
+github.com/drift-guard/core/pkg/review.TestFileSystemCache(0xc000003c00)
+	/home/swarm/silent-drift/pkg/review/cache_phase2_test.go:38 +0x565
+testing.tRunner(0xc000003c00, 0x621368)
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1792 +0xf4
+created by testing.(*T).Run in goroutine 1
+	/home/swarm/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.11.linux-amd64/src/testing/testing.go:1851 +0x413
+FAIL	github.com/drift-guard/core/pkg/review	600.108s
+FAIL

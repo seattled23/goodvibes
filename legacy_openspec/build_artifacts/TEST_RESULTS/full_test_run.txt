@@ -1,0 +1,609 @@
+=== RUN   TestMain_VersionFlag
+--- PASS: TestMain_VersionFlag (0.00s)
+PASS
+ok  	github.com/drift-guard/core/cmd/agent	(cached)
+=== RUN   TestCaptureTestRunOutput
+    capture_test.go:59: Captured test output (first 1024 chars):
+        # ./cmd/cli
+        stat /home/swarm/silent-drift/cmd/cli/cmd/cli: directory not found
+        FAIL	./cmd/cli [setup failed]
+        FAIL
+    capture_test.go:136: Appended failing tests summary to /tmp/TestCaptureTestRunOutput4154367139/001/test_run_output.txt:
+        
+        ==== FAILING TESTS SUMMARY (package failures):
+        - Package: ./cmd/cli [setup failed]
+--- PASS: TestCaptureTestRunOutput (0.29s)
+=== RUN   TestReviewCmd_E2E_ExitCodes
+=== RUN   TestReviewCmd_E2E_ExitCodes/approved
+=== RUN   TestReviewCmd_E2E_ExitCodes/blocked
+=== RUN   TestReviewCmd_E2E_ExitCodes/needs_work
+--- PASS: TestReviewCmd_E2E_ExitCodes (1.32s)
+    --- PASS: TestReviewCmd_E2E_ExitCodes/approved (0.02s)
+    --- PASS: TestReviewCmd_E2E_ExitCodes/blocked (0.01s)
+    --- PASS: TestReviewCmd_E2E_ExitCodes/needs_work (0.02s)
+=== RUN   TestDebugReviewReport
+    debug_review_output_test.go:39: ConsolidatedReport:
+        {
+          "change_id": "cli-pass",
+          "timestamp": "",
+          "agents_run": [
+            "requirements-completeness",
+            "user-experience",
+            "architecture-validation",
+            "capability-coverage",
+            "gap-analysis",
+            "integration-points"
+          ],
+          "findings_by_agent": {
+            "architecture-validation": [],
+            "capability-coverage": [
+              {
+                "id": "",
+                "title": "Spec exists but feature not mentioned in proposal: comp",
+                "severity": "LOW",
+                "location": "Coverage",
+                "description": "",
+                "recommendation": "Either add feature to proposal or remove orphaned spec",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ],
+            "gap-analysis": [
+              {
+                "id": "",
+                "title": "Missing proposal.md file",
+                "severity": "MEDIUM",
+                "location": "Proposal",
+                "description": "",
+                "recommendation": "Create openspec/changes/cli-pass/proposal.md with why/what/impact sections",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Spec file lacks delta headers (ADDED/MODIFIED/REMOVED): openspec/changes/cli-pass/specs/comp/spec.md",
+                "severity": "MEDIUM",
+                "location": "Specs",
+                "description": "",
+                "recommendation": "Add delta headers to clearly indicate what's changing",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Missing tasks.md file",
+                "severity": "MEDIUM",
+                "location": "Tasks",
+                "description": "",
+                "recommendation": "Create openspec/changes/cli-pass/tasks.md with ordered implementation steps",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ],
+            "integration-points": [],
+            "requirements-completeness": [
+              {
+                "id": "",
+                "title": "Scenario lacks acceptance criteria: REQ-001",
+                "severity": "MEDIUM",
+                "location": "Scenarios",
+                "description": "",
+                "recommendation": "Add ACCEPTANCE section with testable pass/fail criteria",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Spec lacks cross-references section: openspec/changes/cli-pass/specs/comp/spec.md",
+                "severity": "LOW",
+                "location": "Traceability",
+                "description": "",
+                "recommendation": "Add Cross-References section linking to dependencies and related specs",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Spec lacks code examples: openspec/changes/cli-pass/specs/comp/spec.md",
+                "severity": "LOW",
+                "location": "Testability",
+                "description": "",
+                "recommendation": "Add code examples to illustrate expected behavior",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ],
+            "user-experience": [
+              {
+                "id": "",
+                "title": "AGENTS.md documentation not found",
+                "severity": "LOW",
+                "location": "Documentation",
+                "description": "",
+                "recommendation": "Create or update AGENTS.md with agent usage instructions",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ]
+          },
+          "all_findings": [
+            {
+              "id": "",
+              "title": "Scenario lacks acceptance criteria: REQ-001",
+              "severity": "MEDIUM",
+              "location": "Scenarios",
+              "description": "",
+              "recommendation": "Add ACCEPTANCE section with testable pass/fail criteria",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec lacks cross-references section: openspec/changes/cli-pass/specs/comp/spec.md",
+              "severity": "LOW",
+              "location": "Traceability",
+              "description": "",
+              "recommendation": "Add Cross-References section linking to dependencies and related specs",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec lacks code examples: openspec/changes/cli-pass/specs/comp/spec.md",
+              "severity": "LOW",
+              "location": "Testability",
+              "description": "",
+              "recommendation": "Add code examples to illustrate expected behavior",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "AGENTS.md documentation not found",
+              "severity": "LOW",
+              "location": "Documentation",
+              "description": "",
+              "recommendation": "Create or update AGENTS.md with agent usage instructions",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec exists but feature not mentioned in proposal: comp",
+              "severity": "LOW",
+              "location": "Coverage",
+              "description": "",
+              "recommendation": "Either add feature to proposal or remove orphaned spec",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Missing proposal.md file",
+              "severity": "MEDIUM",
+              "location": "Proposal",
+              "description": "",
+              "recommendation": "Create openspec/changes/cli-pass/proposal.md with why/what/impact sections",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec file lacks delta headers (ADDED/MODIFIED/REMOVED): openspec/changes/cli-pass/specs/comp/spec.md",
+              "severity": "MEDIUM",
+              "location": "Specs",
+              "description": "",
+              "recommendation": "Add delta headers to clearly indicate what's changing",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Missing tasks.md file",
+              "severity": "MEDIUM",
+              "location": "Tasks",
+              "description": "",
+              "recommendation": "Create openspec/changes/cli-pass/tasks.md with ordered implementation steps",
+              "evidence": "",
+              "affected_component": ""
+            }
+          ],
+          "consolidated_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 4,
+            "low": 4
+          },
+          "summary": "",
+          "agent_scores": {
+            "architecture-validation": 100,
+            "capability-coverage": 100,
+            "gap-analysis": 100,
+            "integration-points": 100,
+            "requirements-completeness": 100,
+            "user-experience": 100
+          },
+          "overall_score": 100,
+          "overall_status": "CONDITIONAL"
+        }
+--- PASS: TestDebugReviewReport (0.00s)
+=== RUN   TestReviewCmd_InvalidChangeID
+Error: change not found: nonexistent-change (path: openspec/changes/nonexistent-change)
+Usage:
+  review <change-id> [flags]
+
+Examples:
+  # Review with all agents
+  openspec review add-review-agent-system
+
+  # Review with specific agents
+  openspec review my-change --agents=gap-analysis,requirements-completeness
+
+  # Recursive review until quality threshold met
+  openspec review my-change --recursive --threshold=80
+
+  # Output to JSON file
+  openspec review my-change --output=report.json --json
+
+Flags:
+      --agents strings   Comma-separated list of agents to run (default: all)
+  -h, --help             help for review
+      --json             Output as JSON
+  -o, --output string    Output file path
+      --parallel         Run agents in parallel
+      --recursive        Enable recursive review loops until threshold met
+      --threshold int    Quality score threshold for approval (0-100) (default 80)
+
+--- PASS: TestReviewCmd_InvalidChangeID (0.00s)
+=== RUN   TestReviewCmd_UnknownAgentFlag
+Error: unknown agent: nonexistent-agent
+Usage:
+  review <change-id> [flags]
+
+Examples:
+  # Review with all agents
+  openspec review add-review-agent-system
+
+  # Review with specific agents
+  openspec review my-change --agents=gap-analysis,requirements-completeness
+
+  # Recursive review until quality threshold met
+  openspec review my-change --recursive --threshold=80
+
+  # Output to JSON file
+  openspec review my-change --output=report.json --json
+
+Flags:
+      --agents strings   Comma-separated list of agents to run (default: all)
+  -h, --help             help for review
+      --json             Output as JSON
+  -o, --output string    Output file path
+      --parallel         Run agents in parallel
+      --recursive        Enable recursive review loops until threshold met
+      --threshold int    Quality score threshold for approval (0-100) (default 80)
+
+--- PASS: TestReviewCmd_UnknownAgentFlag (0.01s)
+=== RUN   TestReviewCmd_JSONOutputFileAndStdout
+--- PASS: TestReviewCmd_JSONOutputFileAndStdout (0.00s)
+=== RUN   TestReviewCmd_RecursiveMode
+{
+  "change_id": "cli-rec",
+  "iterations": [
+    {
+      "number": 1,
+      "report": {
+        "change_id": "cli-rec",
+        "timestamp": "",
+        "agents_run": [
+          "user-experience",
+          "architecture-validation",
+          "capability-coverage",
+          "gap-analysis",
+          "integration-points",
+          "requirements-completeness"
+        ],
+        "findings_by_agent": {
+          "architecture-validation": [],
+          "capability-coverage": [
+            {
+              "id": "",
+              "title": "Spec exists but feature not mentioned in proposal: comp",
+              "severity": "LOW",
+              "location": "Coverage",
+              "description": "",
+              "recommendation": "Either add feature to proposal or remove orphaned spec",
+              "evidence": "",
+              "affected_component": ""
+            }
+          ],
+          "gap-analysis": [
+            {
+              "id": "",
+              "title": "Missing proposal.md file",
+              "severity": "MEDIUM",
+              "location": "Proposal",
+              "description": "",
+              "recommendation": "Create openspec/changes/cli-rec/proposal.md with why/what/impact sections",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec file lacks delta headers (ADDED/MODIFIED/REMOVED): openspec/changes/cli-rec/specs/comp/spec.md",
+              "severity": "MEDIUM",
+              "location": "Specs",
+              "description": "",
+              "recommendation": "Add delta headers to clearly indicate what's changing",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Missing tasks.md file",
+              "severity": "MEDIUM",
+              "location": "Tasks",
+              "description": "",
+              "recommendation": "Create openspec/changes/cli-rec/tasks.md with ordered implementation steps",
+              "evidence": "",
+              "affected_component": ""
+            }
+          ],
+          "integration-points": [],
+          "requirements-completeness": [
+            {
+              "id": "",
+              "title": "Scenario lacks acceptance criteria: REQ-001",
+              "severity": "MEDIUM",
+              "location": "Scenarios",
+              "description": "",
+              "recommendation": "Add ACCEPTANCE section with testable pass/fail criteria",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec lacks cross-references section: openspec/changes/cli-rec/specs/comp/spec.md",
+              "severity": "LOW",
+              "location": "Traceability",
+              "description": "",
+              "recommendation": "Add Cross-References section linking to dependencies and related specs",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec lacks code examples: openspec/changes/cli-rec/specs/comp/spec.md",
+              "severity": "LOW",
+              "location": "Testability",
+              "description": "",
+              "recommendation": "Add code examples to illustrate expected behavior",
+              "evidence": "",
+              "affected_component": ""
+            }
+          ],
+          "user-experience": [
+            {
+              "id": "",
+              "title": "AGENTS.md documentation not found",
+              "severity": "LOW",
+              "location": "Documentation",
+              "description": "",
+              "recommendation": "Create or update AGENTS.md with agent usage instructions",
+              "evidence": "",
+              "affected_component": ""
+            }
+          ]
+        },
+        "all_findings": [
+          {
+            "id": "",
+            "title": "AGENTS.md documentation not found",
+            "severity": "LOW",
+            "location": "Documentation",
+            "description": "",
+            "recommendation": "Create or update AGENTS.md with agent usage instructions",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Spec exists but feature not mentioned in proposal: comp",
+            "severity": "LOW",
+            "location": "Coverage",
+            "description": "",
+            "recommendation": "Either add feature to proposal or remove orphaned spec",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Missing proposal.md file",
+            "severity": "MEDIUM",
+            "location": "Proposal",
+            "description": "",
+            "recommendation": "Create openspec/changes/cli-rec/proposal.md with why/what/impact sections",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Spec file lacks delta headers (ADDED/MODIFIED/REMOVED): openspec/changes/cli-rec/specs/comp/spec.md",
+            "severity": "MEDIUM",
+            "location": "Specs",
+            "description": "",
+            "recommendation": "Add delta headers to clearly indicate what's changing",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Missing tasks.md file",
+            "severity": "MEDIUM",
+            "location": "Tasks",
+            "description": "",
+            "recommendation": "Create openspec/changes/cli-rec/tasks.md with ordered implementation steps",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Scenario lacks acceptance criteria: REQ-001",
+            "severity": "MEDIUM",
+            "location": "Scenarios",
+            "description": "",
+            "recommendation": "Add ACCEPTANCE section with testable pass/fail criteria",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Spec lacks cross-references section: openspec/changes/cli-rec/specs/comp/spec.md",
+            "severity": "LOW",
+            "location": "Traceability",
+            "description": "",
+            "recommendation": "Add Cross-References section linking to dependencies and related specs",
+            "evidence": "",
+            "affected_component": ""
+          },
+          {
+            "id": "",
+            "title": "Spec lacks code examples: openspec/changes/cli-rec/specs/comp/spec.md",
+            "severity": "LOW",
+            "location": "Testability",
+            "description": "",
+            "recommendation": "Add code examples to illustrate expected behavior",
+            "evidence": "",
+            "affected_component": ""
+          }
+        ],
+        "consolidated_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 4,
+          "low": 4
+        },
+        "summary": "",
+        "agent_scores": {
+          "architecture-validation": 100,
+          "capability-coverage": 100,
+          "gap-analysis": 100,
+          "integration-points": 100,
+          "requirements-completeness": 100,
+          "user-experience": 100
+        },
+        "overall_score": 100,
+        "overall_status": "CONDITIONAL"
+      },
+      "score": 100,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 4
+      },
+      "timestamp": "2025-12-27T19:23:30.628857364-08:00"
+    }
+  ],
+  "threshold": 80,
+  "max_iterations": 3,
+  "converged": true,
+  "final_score": 100,
+  "final_status": "CONDITIONAL"
+}
+--- PASS: TestReviewCmd_RecursiveMode (0.01s)
+=== RUN   TestReviewCmd_ReturnsExitErrorForBadChange
+Error: BLOCKED
+--- PASS: TestReviewCmd_ReturnsExitErrorForBadChange (0.01s)
+PASS
+ok  	github.com/drift-guard/core/cmd/cli	1.668s
+=== RUN   TestHealthEndpoint
+--- PASS: TestHealthEndpoint (0.00s)
+=== RUN   TestInvalidMethod
+--- PASS: TestInvalidMethod (0.00s)
+=== RUN   TestNotFoundRoute
+--- PASS: TestNotFoundRoute (0.00s)
+=== RUN   TestMissingAuthHeader
+--- PASS: TestMissingAuthHeader (0.00s)
+=== RUN   TestInvalidAuthHeaderFormat
+--- PASS: TestInvalidAuthHeaderFormat (0.00s)
+=== RUN   TestCORSHeaders
+--- PASS: TestCORSHeaders (0.00s)
+=== RUN   TestOPTIONSRequest
+--- PASS: TestOPTIONSRequest (0.00s)
+=== RUN   TestErrorResponse
+--- PASS: TestErrorResponse (0.00s)
+=== RUN   TestSuccessResponse
+--- PASS: TestSuccessResponse (0.00s)
+=== RUN   TestContextValuePreservation
+--- PASS: TestContextValuePreservation (0.00s)
+=== RUN   TestRequireTokenMissingHeader
+--- PASS: TestRequireTokenMissingHeader (0.00s)
+=== RUN   TestRequireTokenInvalidFormat
+--- PASS: TestRequireTokenInvalidFormat (0.00s)
+=== RUN   TestRequireTokenSuccess
+--- PASS: TestRequireTokenSuccess (0.00s)
+=== RUN   TestRouterRegisterMultiple
+--- PASS: TestRouterRegisterMultiple (0.00s)
+PASS
+ok  	github.com/drift-guard/core/cmd/gateway	(cached)
+?   	github.com/drift-guard/core/pkg/agent	[no test files]
+=== RUN   TestExtractBearerToken
+--- PASS: TestExtractBearerToken (0.00s)
+=== RUN   TestHashAndVerifyPassword
+--- PASS: TestHashAndVerifyPassword (0.00s)
+=== RUN   TestVerifyToken
+--- PASS: TestVerifyToken (0.00s)
+=== RUN   TestVerifyToken_Errors
+--- PASS: TestVerifyToken_Errors (0.00s)
+PASS
+ok  	github.com/drift-guard/core/pkg/auth	(cached)
+=== RUN   TestNoSchemaDirAtProjectRoot
+--- PASS: TestNoSchemaDirAtProjectRoot (0.00s)
+PASS
+ok  	github.com/drift-guard/core/pkg/compliance	(cached)
+=== RUN   TestZScore
+--- PASS: TestZScore (0.00s)
+PASS
+ok  	github.com/drift-guard/core/pkg/drift	(cached)
+=== RUN   TestHashDeterministic
+--- PASS: TestHashDeterministic (0.00s)
+=== RUN   TestCanonicalTokens
+--- PASS: TestCanonicalTokens (0.00s)
+PASS
+ok  	github.com/drift-guard/core/pkg/hasher	(cached)
+=== RUN   TestTaskGraphAddTask
+--- PASS: TestTaskGraphAddTask (0.00s)
+=== RUN   TestTaskGraphAddTaskDuplicate
+--- PASS: TestTaskGraphAddTaskDuplicate (0.00s)
+=== RUN   TestTaskGraphAddTaskEmptyID
+--- PASS: TestTaskGraphAddTaskEmptyID (0.00s)
+=== RUN   TestTaskGraphAddEdge
+--- PASS: TestTaskGraphAddEdge (0.00s)
+=== RUN   TestTaskGraphValidateDAGNoErrors
+--- PASS: TestTaskGraphValidateDAGNoErrors (0.00s)
+=== RUN   TestTaskGraphValidateDAGCycle
+--- PASS: TestTaskGraphValidateDAGCycle (0.00s)
+=== RUN   TestTaskGraphTopologicalSort
+--- PASS: TestTaskGraphTopologicalSort (0.00s)
+=== RUN   TestTaskGraphGetIndependentTasks
+--- PASS: TestTaskGraphGetIndependentTasks (0.00s)
+=== RUN   TestTaskGraphGetDependenciesFor
+--- PASS: TestTaskGraphGetDependenciesFor (0.00s)
+=== RUN   TestTaskGraphGetDependentsFor
+--- PASS: TestTaskGraphGetDependentsFor (0.00s)
+=== RUN   TestTaskGraphMarkCompleted
+--- PASS: TestTaskGraphMarkCompleted (0.00s)
+=== RUN   TestTaskGraphGetReadyTasks
+--- PASS: TestTaskGraphGetReadyTasks (0.00s)
+=== RUN   TestTaskGraphGetBlockedTasks
+--- PASS: TestTaskGraphGetBlockedTasks (0.00s)
+=== RUN   TestTaskGraphSummary
+--- PASS: TestTaskGraphSummary (0.00s)
+=== RUN   TestTaskGraphComplexDAG
+--- PASS: TestTaskGraphComplexDAG (0.00s)
+PASS
+ok  	github.com/drift-guard/core/pkg/orchestration	(cached)
+=== RUN   TestBaselineAndDrift
+--- PASS: TestBaselineAndDrift (0.00s)
+PASS
+ok  	github.com/drift-guard/core/pkg/platform	(cached)

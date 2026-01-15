@@ -1,4 +1,4 @@
-# Autocode-Real: System Schema V2 (Autonomous Development Engine)
+# Goodvibes: System Schema V2 (Autonomous Development Engine)
 
 **Created:** 2026-01-12
 **Status:** 🚧 Architecture Design (Scope Expansion)
@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-Autocode-Real V2 transforms from a documentation-as-database tool into a **comprehensive autonomous development engine** that handles the entire software lifecycle from PRD to production, with zero context overflow and 100% documentation accuracy.
+Goodvibes V2 transforms from a documentation-as-database tool into a **comprehensive autonomous development engine** that handles the entire software lifecycle from PRD to production, with zero context overflow and 100% documentation accuracy.
 
 ### Key Innovations
 
@@ -164,7 +164,7 @@ type Task struct {
 }
 ```
 
-**Enhanced for Autocode-Real V2:**
+**Enhanced for Goodvibes V2:**
 ```go
 type AtomicTask struct {
     ID           string

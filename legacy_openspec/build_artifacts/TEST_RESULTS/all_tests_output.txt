@@ -1,0 +1,652 @@
+?   	github.com/drift-guard/core/cmd/agent	[no test files]
+# github.com/drift-guard/core/pkg/service
+pkg/service/service.go:12:6: Service redeclared in this block
+	pkg/service/models.go:10:6: other declaration of Service
+pkg/service/service.go:22:6: NewService redeclared in this block
+	pkg/service/models.go:20:6: other declaration of NewService
+pkg/service/service.go:28:3: unknown field Env in struct literal of type Service
+pkg/service/service.go:35:6: Repository redeclared in this block
+	pkg/service/repository.go:10:6: other declaration of Repository
+pkg/service/service.go:40:6: NewRepository redeclared in this block
+	pkg/service/repository.go:15:6: other declaration of NewRepository
+pkg/service/service.go:45:22: method Repository.CreateService already declared at pkg/service/repository.go:20:22
+pkg/service/service.go:50:90: service.Env undefined (type *Service has no field or method Env)
+pkg/service/service.go:55:22: method Repository.GetServiceByID already declared at pkg/service/repository.go:30:22
+pkg/service/service.go:58:104: service.Env undefined (type *Service has no field or method Env)
+pkg/service/service.go:69:22: method Repository.ListServicesByOrg already declared at pkg/service/repository.go:50:22
+pkg/service/service.go:58:104: too many errors
+# github.com/drift-guard/core/pkg/tenant
+pkg/tenant/tenant.go:10:6: Role redeclared in this block
+	pkg/tenant/models.go:12:6: other declaration of Role
+pkg/tenant/tenant.go:13:2: RoleSuperAdmin redeclared in this block
+	pkg/tenant/models.go:15:2: other declaration of RoleSuperAdmin
+pkg/tenant/tenant.go:15:2: RoleManager redeclared in this block
+	pkg/tenant/models.go:16:2: other declaration of RoleManager
+pkg/tenant/tenant.go:16:2: RoleEngineer redeclared in this block
+	pkg/tenant/models.go:17:2: other declaration of RoleEngineer
+pkg/tenant/tenant.go:20:6: Organization redeclared in this block
+	pkg/tenant/models.go:21:6: other declaration of Organization
+pkg/tenant/tenant.go:28:6: User redeclared in this block
+	pkg/tenant/models.go:40:6: other declaration of User
+pkg/tenant/tenant.go:36:6: OrgMember redeclared in this block
+	pkg/tenant/models.go:61:6: other declaration of OrgMember
+pkg/tenant/tenant.go:46:6: NewOrganization redeclared in this block
+	pkg/tenant/models.go:29:6: other declaration of NewOrganization
+pkg/tenant/tenant.go:57:6: NewUser redeclared in this block
+	pkg/tenant/models.go:49:6: other declaration of NewUser
+pkg/tenant/tenant.go:68:6: NewOrgMember redeclared in this block
+	pkg/tenant/models.go:71:6: other declaration of NewOrgMember
+pkg/tenant/tenant.go:68:6: too many errors
+# github.com/drift-guard/core/pkg/token
+pkg/token/token.go:14:6: TokenType redeclared in this block
+	pkg/token/generator.go:11:6: other declaration of TokenType
+pkg/token/token.go:22:6: Token redeclared in this block
+	pkg/token/generator.go:19:6: other declaration of Token
+pkg/token/token.go:62:6: NewGenerator redeclared in this block
+	pkg/token/generator.go:37:6: other declaration of NewGenerator
+pkg/token/token.go:72:3: unknown field Value in struct literal of type Token
+pkg/token/token.go:84:6: Repository redeclared in this block
+	pkg/token/repository.go:13:6: other declaration of Repository
+pkg/token/token.go:89:6: NewRepository redeclared in this block
+	pkg/token/repository.go:18:6: other declaration of NewRepository
+pkg/token/token.go:94:22: method Repository.CreateToken already declared at pkg/token/repository.go:31:22
+pkg/token/token.go:132:22: method Repository.ListTokensByService already declared at pkg/token/repository.go:84:22
+pkg/token/token.go:153:22: method Repository.ValidateTokenAndGetService already declared at pkg/token/repository.go:133:22
+pkg/token/token.go:171:22: method Repository.RevokeToken already declared at pkg/token/repository.go:121:22
+pkg/token/token.go:72:3: too many errors
+# github.com/drift-guard/core/pkg/auth
+pkg/auth/supabase.go:16:6: SupabaseClient redeclared in this block
+	pkg/auth/auth.go:8:6: other declaration of SupabaseClient
+pkg/auth/supabase.go:23:6: NewSupabaseClient redeclared in this block
+	pkg/auth/auth.go:14:6: other declaration of NewSupabaseClient
+pkg/auth/supabase.go:25:3: unknown field apiKey in struct literal of type SupabaseClient, but does have APIKey
+pkg/auth/supabase.go:26:3: unknown field baseURL in struct literal of type SupabaseClient
+pkg/auth/supabase.go:27:3: unknown field client in struct literal of type SupabaseClient
+pkg/auth/supabase.go:80:27: method SupabaseClient.VerifyToken already declared at pkg/auth/auth.go:22:26
+--- FAIL: TestReviewCmd_E2E_ExitCodes (1.07s)
+    --- FAIL: TestReviewCmd_E2E_ExitCodes/approved (0.02s)
+        cli_e2e_test.go:100: expected JSON output to include OverallStatus or FinalStatus; got: {
+              "change_id": "cli-e2e-pass",
+              "timestamp": "",
+              "agents_run": [],
+              "findings_by_agent": {
+                "architecture-validation": [
+                  {
+                    "id": "",
+                    "title": "Design lacks error handling strategy",
+                    "severity": "MEDIUM",
+                    "location": "Resilience",
+                    "description": "",
+                    "recommendation": "Add section describing error handling, retries, and failure modes",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "capability-coverage": [
+                  {
+                    "id": "",
+                    "title": "Spec exists but feature not mentioned in proposal: comp",
+                    "severity": "LOW",
+                    "location": "Coverage",
+                    "description": "",
+                    "recommendation": "Either add feature to proposal or remove orphaned spec",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "gap-analysis": [
+                  {
+                    "id": "",
+                    "title": "Tasks lack explicit dependency declarations",
+                    "severity": "LOW",
+                    "location": "Tasks",
+                    "description": "",
+                    "recommendation": "Add Dependencies field to each task to clarify ordering",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Tasks lack effort estimates",
+                    "severity": "LOW",
+                    "location": "Tasks",
+                    "description": "",
+                    "recommendation": "Add Effort field to each task (e.g., 1h, 2h, 4h)",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "integration-points": [],
+                "requirements-completeness": [
+                  {
+                    "id": "",
+                    "title": "Spec lacks cross-references section: openspec/changes/cli-e2e-pass/specs/comp/spec.md",
+                    "severity": "LOW",
+                    "location": "Traceability",
+                    "description": "",
+                    "recommendation": "Add Cross-References section linking to dependencies and related specs",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec lacks code examples: openspec/changes/cli-e2e-pass/specs/comp/spec.md",
+                    "severity": "LOW",
+                    "location": "Testability",
+                    "description": "",
+                    "recommendation": "Add code examples to illustrate expected behavior",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "user-experience": [
+                  {
+                    "id": "",
+                    "title": "AGENTS.md documentation not found",
+                    "severity": "LOW",
+                    "location": "Documentation",
+                    "description": "",
+                    "recommendation": "Create or update AGENTS.md with agent usage instructions",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Design lacks workflow integration discussion",
+                    "severity": "LOW",
+                    "location": "Workflow",
+                    "description": "",
+                    "recommendation": "Add section explaining how this fits into existing OpenSpec workflow",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Design doesn't discuss backward compatibility",
+                    "severity": "LOW",
+                    "location": "Workflow",
+                    "description": "",
+                    "recommendation": "Add section discussing backward compatibility and migration path",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ]
+              },
+              "all_findings": [
+                {
+                  "id": "",
+                  "title": "AGENTS.md documentation not found",
+                  "severity": "LOW",
+                  "location": "Documentation",
+                  "description": "",
+                  "recommendation": "Create or update AGENTS.md with agent usage instructions",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Design lacks workflow integration discussion",
+                  "severity": "LOW",
+                  "location": "Workflow",
+                  "description": "",
+                  "recommendation": "Add section explaining how this fits into existing OpenSpec workflow",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Design doesn't discuss backward compatibility",
+                  "severity": "LOW",
+                  "location": "Workflow",
+                  "description": "",
+                  "recommendation": "Add section discussing backward compatibility and migration path",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Design lacks error handling strategy",
+                  "severity": "MEDIUM",
+                  "location": "Resilience",
+                  "description": "",
+                  "recommendation": "Add section describing error handling, retries, and failure modes",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec exists but feature not mentioned in proposal: comp",
+                  "severity": "LOW",
+                  "location": "Coverage",
+                  "description": "",
+                  "recommendation": "Either add feature to proposal or remove orphaned spec",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Tasks lack explicit dependency declarations",
+                  "severity": "LOW",
+                  "location": "Tasks",
+                  "description": "",
+                  "recommendation": "Add Dependencies field to each task to clarify ordering",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Tasks lack effort estimates",
+                  "severity": "LOW",
+                  "location": "Tasks",
+                  "description": "",
+                  "recommendation": "Add Effort field to each task (e.g., 1h, 2h, 4h)",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec lacks cross-references section: openspec/changes/cli-e2e-pass/specs/comp/spec.md",
+                  "severity": "LOW",
+                  "location": "Traceability",
+                  "description": "",
+                  "recommendation": "Add Cross-References section linking to dependencies and related specs",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec lacks code examples: openspec/changes/cli-e2e-pass/specs/comp/spec.md",
+                  "severity": "LOW",
+                  "location": "Testability",
+                  "description": "",
+                  "recommendation": "Add code examples to illustrate expected behavior",
+                  "evidence": "",
+                  "affected_component": ""
+                }
+              ],
+              "consolidated_counts": {
+                "critical": 0,
+                "high": 0,
+                "medium": 1,
+                "low": 8
+              },
+              "summary": "",
+              "overall_score": 87,
+              "overall_status": "APPROVED"
+            }
+    --- FAIL: TestReviewCmd_E2E_ExitCodes/needs_work (0.01s)
+        cli_e2e_test.go:139: expected exit code 2 for needs work, got 1. stdout: {
+              "change_id": "cli-e2e-needs",
+              "timestamp": "",
+              "agents_run": [],
+              "findings_by_agent": {
+                "architecture-validation": [],
+                "capability-coverage": [
+                  {
+                    "id": "",
+                    "title": "Spec has no requirements: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "HIGH",
+                    "location": "Coverage",
+                    "description": "",
+                    "recommendation": "Add requirements with REQ- prefix",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec exists but feature not mentioned in proposal: comp",
+                    "severity": "LOW",
+                    "location": "Coverage",
+                    "description": "",
+                    "recommendation": "Either add feature to proposal or remove orphaned spec",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "gap-analysis": [
+                  {
+                    "id": "",
+                    "title": "Missing What section in proposal.md",
+                    "severity": "HIGH",
+                    "location": "Proposal",
+                    "description": "",
+                    "recommendation": "Add ## What section to explain what",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Missing Impact section in proposal.md",
+                    "severity": "HIGH",
+                    "location": "Proposal",
+                    "description": "",
+                    "recommendation": "Add ## Impact section to explain impact",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Proposal appears too brief (\u003c 200 characters)",
+                    "severity": "MEDIUM",
+                    "location": "Proposal",
+                    "description": "",
+                    "recommendation": "Expand proposal with more details about motivation, changes, and impact",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec file lacks delta headers (ADDED/MODIFIED/REMOVED): openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "HIGH",
+                    "location": "Specs",
+                    "description": "",
+                    "recommendation": "Add delta headers to clearly indicate what's changing",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec file lacks requirements with REQ- prefix: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "HIGH",
+                    "location": "Specs",
+                    "description": "",
+                    "recommendation": "Add requirements with format: ### REQ-XXX-NNN: Description",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec file lacks scenario blocks: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "MEDIUM",
+                    "location": "Specs",
+                    "description": "",
+                    "recommendation": "Add scenarios with Given/When/Then/Acceptance format",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Tasks lack explicit dependency declarations",
+                    "severity": "LOW",
+                    "location": "Tasks",
+                    "description": "",
+                    "recommendation": "Add Dependencies field to each task to clarify ordering",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Tasks lack effort estimates",
+                    "severity": "LOW",
+                    "location": "Tasks",
+                    "description": "",
+                    "recommendation": "Add Effort field to each task (e.g., 1h, 2h, 4h)",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "integration-points": [],
+                "requirements-completeness": [
+                  {
+                    "id": "",
+                    "title": "Spec lacks cross-references section: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "LOW",
+                    "location": "Traceability",
+                    "description": "",
+                    "recommendation": "Add Cross-References section linking to dependencies and related specs",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec lacks code examples: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "LOW",
+                    "location": "Testability",
+                    "description": "",
+                    "recommendation": "Add code examples to illustrate expected behavior",
+                    "evidence": "",
+                    "affected_component": ""
+                  },
+                  {
+                    "id": "",
+                    "title": "Spec has no requirements: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                    "severity": "CRITICAL",
+                    "location": "Requirements",
+                    "description": "",
+                    "recommendation": "Add at least one requirement with REQ- prefix",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ],
+                "user-experience": [
+                  {
+                    "id": "",
+                    "title": "AGENTS.md documentation not found",
+                    "severity": "LOW",
+                    "location": "Documentation",
+                    "description": "",
+                    "recommendation": "Create or update AGENTS.md with agent usage instructions",
+                    "evidence": "",
+                    "affected_component": ""
+                  }
+                ]
+              },
+              "all_findings": [
+                {
+                  "id": "",
+                  "title": "Spec has no requirements: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "HIGH",
+                  "location": "Coverage",
+                  "description": "",
+                  "recommendation": "Add requirements with REQ- prefix",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec exists but feature not mentioned in proposal: comp",
+                  "severity": "LOW",
+                  "location": "Coverage",
+                  "description": "",
+                  "recommendation": "Either add feature to proposal or remove orphaned spec",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Missing What section in proposal.md",
+                  "severity": "HIGH",
+                  "location": "Proposal",
+                  "description": "",
+                  "recommendation": "Add ## What section to explain what",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Missing Impact section in proposal.md",
+                  "severity": "HIGH",
+                  "location": "Proposal",
+                  "description": "",
+                  "recommendation": "Add ## Impact section to explain impact",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Proposal appears too brief (\u003c 200 characters)",
+                  "severity": "MEDIUM",
+                  "location": "Proposal",
+                  "description": "",
+                  "recommendation": "Expand proposal with more details about motivation, changes, and impact",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec file lacks delta headers (ADDED/MODIFIED/REMOVED): openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "HIGH",
+                  "location": "Specs",
+                  "description": "",
+                  "recommendation": "Add delta headers to clearly indicate what's changing",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec file lacks requirements with REQ- prefix: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "HIGH",
+                  "location": "Specs",
+                  "description": "",
+                  "recommendation": "Add requirements with format: ### REQ-XXX-NNN: Description",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec file lacks scenario blocks: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "MEDIUM",
+                  "location": "Specs",
+                  "description": "",
+                  "recommendation": "Add scenarios with Given/When/Then/Acceptance format",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Tasks lack explicit dependency declarations",
+                  "severity": "LOW",
+                  "location": "Tasks",
+                  "description": "",
+                  "recommendation": "Add Dependencies field to each task to clarify ordering",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Tasks lack effort estimates",
+                  "severity": "LOW",
+                  "location": "Tasks",
+                  "description": "",
+                  "recommendation": "Add Effort field to each task (e.g., 1h, 2h, 4h)",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec lacks cross-references section: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "LOW",
+                  "location": "Traceability",
+                  "description": "",
+                  "recommendation": "Add Cross-References section linking to dependencies and related specs",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec lacks code examples: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "LOW",
+                  "location": "Testability",
+                  "description": "",
+                  "recommendation": "Add code examples to illustrate expected behavior",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "Spec has no requirements: openspec/changes/cli-e2e-needs/specs/comp/spec.md",
+                  "severity": "CRITICAL",
+                  "location": "Requirements",
+                  "description": "",
+                  "recommendation": "Add at least one requirement with REQ- prefix",
+                  "evidence": "",
+                  "affected_component": ""
+                },
+                {
+                  "id": "",
+                  "title": "AGENTS.md documentation not found",
+                  "severity": "LOW",
+                  "location": "Documentation",
+                  "description": "",
+                  "recommendation": "Create or update AGENTS.md with agent usage instructions",
+                  "evidence": "",
+                  "affected_component": ""
+                }
+              ],
+              "consolidated_counts": {
+                "critical": 1,
+                "high": 5,
+                "medium": 2,
+                "low": 6
+              },
+              "summary": "",
+              "overall_score": 0,
+              "overall_status": "BLOCKED"
+            }
+Error: change not found: nonexistent-change (path: openspec/changes/nonexistent-change)
+Usage:
+  review <change-id> [flags]
+
+Examples:
+  # Review with all agents
+  openspec review add-review-agent-system
+
+  # Review with specific agents
+  openspec review my-change --agents=gap-analysis,requirements-completeness
+
+  # Recursive review until quality threshold met
+  openspec review my-change --recursive --threshold=80
+
+  # Output to JSON file
+  openspec review my-change --output=report.json --json
+
+Flags:
+      --agents strings   Comma-separated list of agents to run (default: all)
+  -h, --help             help for review
+      --json             Output as JSON
+  -o, --output string    Output file path
+      --parallel         Run agents in parallel
+      --recursive        Enable recursive review loops until threshold met
+      --threshold int    Quality score threshold for approval (0-100) (default 80)
+
+Error: unknown agent: nonexistent-agent
+Usage:
+  review <change-id> [flags]
+
+Examples:
+  # Review with all agents
+  openspec review add-review-agent-system
+
+  # Review with specific agents
+  openspec review my-change --agents=gap-analysis,requirements-completeness
+
+  # Recursive review until quality threshold met
+  openspec review my-change --recursive --threshold=80
+
+  # Output to JSON file
+  openspec review my-change --output=report.json --json
+
+Flags:
+      --agents strings   Comma-separated list of agents to run (default: all)
+  -h, --help             help for review
+      --json             Output as JSON
+  -o, --output string    Output file path
+      --parallel         Run agents in parallel
+      --recursive        Enable recursive review loops until threshold met
+      --threshold int    Quality score threshold for approval (0-100) (default 80)
+
+FAIL	github.com/drift-guard/core/cmd/cli	1.433s
+FAIL	github.com/drift-guard/core/cmd/gateway [build failed]
+?   	github.com/drift-guard/core/pkg/agent	[no test files]
+FAIL	github.com/drift-guard/core/pkg/auth [build failed]
+ok  	github.com/drift-guard/core/pkg/compliance	(cached)
+ok  	github.com/drift-guard/core/pkg/drift	(cached)
+ok  	github.com/drift-guard/core/pkg/hasher	(cached)
+ok  	github.com/drift-guard/core/pkg/orchestration	(cached)
+ok  	github.com/drift-guard/core/pkg/platform	(cached)
+ok  	github.com/drift-guard/core/pkg/review	0.023s
+ok  	github.com/drift-guard/core/pkg/review/agents	(cached)
+FAIL	github.com/drift-guard/core/pkg/service [build failed]
+FAIL	github.com/drift-guard/core/pkg/tenant [build failed]
+FAIL	github.com/drift-guard/core/pkg/token [build failed]
+FAIL

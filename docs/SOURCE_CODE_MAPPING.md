@@ -1,14 +1,14 @@
 # AutoCode-Real: Source Code Mapping & Integration Plan
 
 **Created:** 2026-01-11
-**Purpose:** Map available source code from legacy projects to autocode-real requirements
+**Purpose:** Map available source code from legacy projects to goodvibes requirements
 **Status:** Analysis Complete - Ready for Extraction
 
 ---
 
 ## Executive Summary
 
-This document maps components from **legacy_openspec** and **GigaSwarm** to the requirements of **autocode-real**. Both codebases contain highly relevant, reusable components that can significantly accelerate implementation.
+This document maps components from **legacy_openspec** and **GigaSwarm** to the requirements of **goodvibes**. Both codebases contain highly relevant, reusable components that can significantly accelerate implementation.
 
 **Key Findings:**
 1. ✅ **legacy_openspec** has the exact TaskGraph orchestration we need (Phase 1)
@@ -52,8 +52,8 @@ This document maps components from **legacy_openspec** and **GigaSwarm** to the 
 - Add decision engine hooks
 
 **Extraction Strategy:**
-1. Copy `orchestration/taskgraph.go` → `autocode-real/pkg/orchestration/graph.go`
-2. Copy `orchestration/taskgraph_test.go` → `autocode-real/pkg/orchestration/graph_test.go`
+1. Copy `orchestration/taskgraph.go` → `goodvibes/pkg/orchestration/graph.go`
+2. Copy `orchestration/taskgraph_test.go` → `goodvibes/pkg/orchestration/graph_test.go`
 3. Generalize Task → Artifact (add Type field)
 4. Preserve all core logic (topological sort, validation)
 
@@ -109,7 +109,7 @@ Contains completion reports, audit logs, and test results. Useful as reference f
 - tasks_completed_session_log.md  (Audit trail)
 ```
 
-**Key Insight:** Uses markdown files as lightweight database. We need SQL for autocode-real, but the **pattern** is valuable:
+**Key Insight:** Uses markdown files as lightweight database. We need SQL for goodvibes, but the **pattern** is valuable:
 - Unified backlog concept
 - Session logging for audit trails
 - Agent attribution
@@ -223,10 +223,10 @@ These are advanced features for later phases.
 ```bash
 # 1. Copy core files
 cp /home/swarm/legacy_openspec/orchestration/taskgraph.go \
-   autocode-real/pkg/orchestration/graph.go
+   goodvibes/pkg/orchestration/graph.go
 
 cp /home/swarm/legacy_openspec/orchestration/taskgraph_test.go \
-   autocode-real/pkg/orchestration/graph_test.go
+   goodvibes/pkg/orchestration/graph_test.go
 
 # 2. Generalize Task struct
 # Before (legacy_openspec):
@@ -237,7 +237,7 @@ type Task struct {
     Dependencies []string
 }
 
-# After (autocode-real):
+# After (goodvibes):
 type Artifact struct {
     ID           string
     Type         ArtifactType  // NEW: file, spec, test, doc, metadata
@@ -359,7 +359,7 @@ def monitor_task(task_id, agent_id, func, *args):
         add_corrective_task(task_id, e)
 ```
 
-**Port to Go for autocode-real:**
+**Port to Go for goodvibes:**
 
 ```go
 // pkg/validation/hook.go
@@ -424,7 +424,7 @@ WorkflowDefinition(
 )
 ```
 
-**Port to autocode-real:**
+**Port to goodvibes:**
 
 ```go
 // pkg/taskgen/generator.go
@@ -597,7 +597,7 @@ func (tg *TaskGenerator) buildContext(artifacts []*Artifact) *Context {
 
 1. **Immediate:**
    - [ ] Verify legacy_openspec license permits extraction
-   - [ ] Copy TaskGraph to autocode-real
+   - [ ] Copy TaskGraph to goodvibes
    - [ ] Run Phase 1 implementation
 
 2. **Short-term:**
@@ -612,7 +612,7 @@ func (tg *TaskGenerator) buildContext(artifacts []*Artifact) *Context {
 
 4. **Long-term:**
    - [ ] Identify upstream contributions
-   - [ ] Publish autocode-real as standalone project
+   - [ ] Publish goodvibes as standalone project
    - [ ] Integrate with silent-drift validation
 
 ---

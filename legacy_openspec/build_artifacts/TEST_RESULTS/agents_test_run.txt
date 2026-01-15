@@ -1,0 +1,148 @@
+=== RUN   TestGapAnalysisAgent_NilContext
+    agents_edge_extended_test.go:22: Agent gracefully handles nil context, returned report with 1 findings
+--- PASS: TestGapAnalysisAgent_NilContext (0.00s)
+=== RUN   TestGapAnalysisAgent_EmptyChangeID
+    agents_edge_extended_test.go:38: Agent gracefully handles empty change ID, found 1 issues
+--- PASS: TestGapAnalysisAgent_EmptyChangeID (0.00s)
+=== RUN   TestGapAnalysisAgent_NonexistentPath
+    agents_edge_extended_test.go:53: Correctly identified missing proposal file as finding
+--- PASS: TestGapAnalysisAgent_NonexistentPath (0.00s)
+=== RUN   TestRequirementsCompletenessAgent_MissingFiles
+--- PASS: TestRequirementsCompletenessAgent_MissingFiles (0.01s)
+=== RUN   TestArchitectureValidation_ContextCancellation
+--- PASS: TestArchitectureValidation_ContextCancellation (0.00s)
+=== RUN   TestIntegrationPointsAgent_LargeChangeID
+--- PASS: TestIntegrationPointsAgent_LargeChangeID (0.01s)
+=== RUN   TestCapabilityCoverageAgent_InvalidJSON
+    agents_edge_extended_test.go:139: Agent handled malformed JSON with report score: 100
+--- PASS: TestCapabilityCoverageAgent_InvalidJSON (0.02s)
+=== RUN   TestUserExperienceAgent_SpecialCharacters
+--- PASS: TestUserExperienceAgent_SpecialCharacters (0.01s)
+=== RUN   TestReport_DetermineStatus
+=== RUN   TestReport_DetermineStatus/no_issues
+    agents_edge_extended_test.go:205: Report with 0 findings has status: APPROVED
+=== RUN   TestReport_DetermineStatus/high_findings_only
+    agents_edge_extended_test.go:205: Report with 2 findings has status: NEEDS_WORK
+=== RUN   TestReport_DetermineStatus/critical_findings
+    agents_edge_extended_test.go:205: Report with 1 findings has status: BLOCKED
+--- PASS: TestReport_DetermineStatus (0.00s)
+    --- PASS: TestReport_DetermineStatus/no_issues (0.00s)
+    --- PASS: TestReport_DetermineStatus/high_findings_only (0.00s)
+    --- PASS: TestReport_DetermineStatus/critical_findings (0.00s)
+=== RUN   TestSeverity_ParseSeverity
+=== RUN   TestSeverity_ParseSeverity/LOW
+=== RUN   TestSeverity_ParseSeverity/MEDIUM
+=== RUN   TestSeverity_ParseSeverity/HIGH
+=== RUN   TestSeverity_ParseSeverity/CRITICAL
+=== RUN   TestSeverity_ParseSeverity/low
+=== RUN   TestSeverity_ParseSeverity/INVALID
+=== RUN   TestSeverity_ParseSeverity/#00
+--- PASS: TestSeverity_ParseSeverity (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/LOW (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/MEDIUM (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/HIGH (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/CRITICAL (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/low (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/INVALID (0.00s)
+    --- PASS: TestSeverity_ParseSeverity/#00 (0.00s)
+=== RUN   TestGapAnalysisAgent_Idempotency
+--- PASS: TestGapAnalysisAgent_Idempotency (0.01s)
+=== RUN   TestRequirementsCompleteness_Idempotency
+--- PASS: TestRequirementsCompleteness_Idempotency (0.01s)
+=== RUN   TestArchitectureValidation_Idempotency
+--- PASS: TestArchitectureValidation_Idempotency (0.02s)
+=== RUN   TestIntegrationPoints_Idempotency
+--- PASS: TestIntegrationPoints_Idempotency (0.02s)
+=== RUN   TestCapabilityCoverage_Idempotency
+--- PASS: TestCapabilityCoverage_Idempotency (0.02s)
+=== RUN   TestUserExperience_Idempotency
+--- PASS: TestUserExperience_Idempotency (0.01s)
+=== RUN   TestGapAnalysisAgent_Review
+=== RUN   TestGapAnalysisAgent_Review/missing_change_directory
+=== RUN   TestGapAnalysisAgent_Review/missing_proposal_file
+=== RUN   TestGapAnalysisAgent_Review/missing_design_file
+=== RUN   TestGapAnalysisAgent_Review/missing_tasks_file
+=== RUN   TestGapAnalysisAgent_Review/complete_change
+--- PASS: TestGapAnalysisAgent_Review (0.06s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_change_directory (0.00s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_proposal_file (0.00s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_design_file (0.01s)
+    --- PASS: TestGapAnalysisAgent_Review/missing_tasks_file (0.02s)
+    --- PASS: TestGapAnalysisAgent_Review/complete_change (0.02s)
+=== RUN   TestGapAnalysisAgent_Name
+--- PASS: TestGapAnalysisAgent_Name (0.00s)
+=== RUN   TestGapAnalysisAgent_Description
+--- PASS: TestGapAnalysisAgent_Description (0.00s)
+=== RUN   TestCapabilityCoverageAgent_Review
+=== RUN   TestCapabilityCoverageAgent_Review/basic_review
+=== RUN   TestCapabilityCoverageAgent_Review/empty_change_id
+--- PASS: TestCapabilityCoverageAgent_Review (0.00s)
+    --- PASS: TestCapabilityCoverageAgent_Review/basic_review (0.00s)
+    --- PASS: TestCapabilityCoverageAgent_Review/empty_change_id (0.00s)
+=== RUN   TestRequirementsCompletenessAgent_Review
+--- PASS: TestRequirementsCompletenessAgent_Review (0.00s)
+=== RUN   TestArchitectureValidationAgent_Review
+--- PASS: TestArchitectureValidationAgent_Review (0.00s)
+=== RUN   TestIntegrationPointsAgent_Review
+--- PASS: TestIntegrationPointsAgent_Review (0.00s)
+=== RUN   TestUserExperienceAgent_Review
+--- PASS: TestUserExperienceAgent_Review (0.00s)
+=== RUN   TestAllAgents_Implement_ReviewAgent
+=== RUN   TestAllAgents_Implement_ReviewAgent/gap-analysis
+=== RUN   TestAllAgents_Implement_ReviewAgent/capability-coverage
+=== RUN   TestAllAgents_Implement_ReviewAgent/requirements-completeness
+=== RUN   TestAllAgents_Implement_ReviewAgent/architecture-validation
+=== RUN   TestAllAgents_Implement_ReviewAgent/integration-points
+=== RUN   TestAllAgents_Implement_ReviewAgent/user-experience
+--- PASS: TestAllAgents_Implement_ReviewAgent (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/gap-analysis (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/capability-coverage (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/requirements-completeness (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/architecture-validation (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/integration-points (0.00s)
+    --- PASS: TestAllAgents_Implement_ReviewAgent/user-experience (0.00s)
+=== RUN   TestGapAnalysisAgent_ProposalChecks
+--- PASS: TestGapAnalysisAgent_ProposalChecks (0.01s)
+=== RUN   TestGapAnalysisAgent_ConcurrentReviews
+--- PASS: TestGapAnalysisAgent_ConcurrentReviews (0.00s)
+=== RUN   TestAgentContextCancellation
+--- PASS: TestAgentContextCancellation (0.00s)
+=== RUN   TestCapabilityCoverageAgent_CoversFeatures
+--- PASS: TestCapabilityCoverageAgent_CoversFeatures (0.01s)
+=== RUN   TestRequirementsCompletenessAgent_EARSValidation
+--- PASS: TestRequirementsCompletenessAgent_EARSValidation (0.01s)
+=== RUN   TestArchitectureValidationAgent_Inconsistency
+--- PASS: TestArchitectureValidationAgent_Inconsistency (0.00s)
+=== RUN   TestIntegrationPointsAgent_MissingContracts
+--- PASS: TestIntegrationPointsAgent_MissingContracts (0.01s)
+=== RUN   TestUserExperienceAgent_CLIConsistency
+--- PASS: TestUserExperienceAgent_CLIConsistency (0.01s)
+=== RUN   TestCapabilityCoverageAgent_OrphanAndCircularDeps
+--- PASS: TestCapabilityCoverageAgent_OrphanAndCircularDeps (0.03s)
+=== RUN   TestRequirementsCompletenessAgent_VagueAndWeakVerbs
+--- PASS: TestRequirementsCompletenessAgent_VagueAndWeakVerbs (0.01s)
+=== RUN   TestIntegrationPointsAgent_ExternalAndManyDeps
+--- PASS: TestIntegrationPointsAgent_ExternalAndManyDeps (0.01s)
+=== RUN   TestExtractFeaturesFromContent
+--- PASS: TestExtractFeaturesFromContent (0.00s)
+=== RUN   TestMapSpecsToFeatures_ScenarioCompleteness
+--- PASS: TestMapSpecsToFeatures_ScenarioCompleteness (0.00s)
+=== RUN   TestAnalyzeDependenciesLibExtraction
+--- PASS: TestAnalyzeDependenciesLibExtraction (0.01s)
+=== RUN   TestCheckDataFlowLowFindings
+--- PASS: TestCheckDataFlowLowFindings (0.03s)
+=== RUN   TestCapabilityCoverageAgent_SpecNoRequirements
+--- PASS: TestCapabilityCoverageAgent_SpecNoRequirements (0.01s)
+=== RUN   TestRequirementsCompletenessAgent_MissingScenario
+--- PASS: TestRequirementsCompletenessAgent_MissingScenario (0.01s)
+=== RUN   TestRequirementsCompleteness_TruncatedProposal
+--- PASS: TestRequirementsCompleteness_TruncatedProposal (0.01s)
+=== RUN   TestRequirementsCompleteness_MalformedSpec
+--- PASS: TestRequirementsCompleteness_MalformedSpec (0.01s)
+=== RUN   TestCapabilityCoverage_LargeNumberOfRequirements
+--- PASS: TestCapabilityCoverage_LargeNumberOfRequirements (0.01s)
+=== RUN   TestArchitectureValidation_MisalignedDesign
+--- PASS: TestArchitectureValidation_MisalignedDesign (0.01s)
+PASS
+coverage: 87.7% of statements
+ok  	github.com/drift-guard/core/pkg/review/agents	0.470s	coverage: 87.7% of statements

@@ -40,7 +40,7 @@ From `legacy_openspec/review/`:
 
 ### Step 1: Copy Core Files to New Package
 
-**Create:** `pkg/orchestration/` in autocode-real
+**Create:** `pkg/orchestration/` in goodvibes
 
 
 **Files to extract:**
@@ -463,3 +463,5 @@ Once Phase 1 is complete and validated:
 - Preserve OpenSpec's proven patterns
 - Make everything testable
 - Document as you go
+- **Audit Requirement:** Consult [KNOWN_ISSUES.md](../KNOWN_ISSUES.md) for recognized orchestration bottlenecks before refactoring core logic.
+

@@ -1,0 +1,10 @@
+=== RUN   TestAggregateReportsAndConflicts
+=== PAUSE TestAggregateReportsAndConflicts
+=== RUN   TestFileSystemCache
+    cache_phase2_test.go:12: starting TestFileSystemCache
+    cache_phase2_test.go:15: tempdir created: /tmp/cachetest2910467169
+    cache_phase2_test.go:23: creating instruction file: /tmp/cachetest2910467169/mock-agent.instructions.md
+    cache_phase2_test.go:27: creating filesystem cache at: /tmp/cachetest2910467169
+    cache_phase2_test.go:37: saving report to cache for agent mock-agent
+DEBUG: SaveCached start for agent mock-agent
+DEBUG: SaveCached wrote file /tmp/cachetest2910467169/.review-cache/agents/mock-agent-b19f8edae2ee6c22.json

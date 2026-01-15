@@ -1,0 +1,175 @@
+=== RUN   TestOrchestrator_MinimalSpecApproved
+    minimal_spec_test.go:59: Consolidated report:
+        {
+          "change_id": "minimal-approved",
+          "timestamp": "",
+          "agents_run": [],
+          "findings_by_agent": {
+            "architecture-validation": [],
+            "capability-coverage": [
+              {
+                "id": "",
+                "title": "Feature lacks specification: user-visible",
+                "severity": "HIGH",
+                "location": "Coverage",
+                "description": "",
+                "recommendation": "Create specs/user-visible/spec.md with requirements",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Feature lacks specification: too-brief",
+                "severity": "HIGH",
+                "location": "Coverage",
+                "description": "",
+                "recommendation": "Create specs/too-brief/spec.md with requirements",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Spec exists but feature not mentioned in proposal: comp",
+                "severity": "LOW",
+                "location": "Coverage",
+                "description": "",
+                "recommendation": "Either add feature to proposal or remove orphaned spec",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ],
+            "gap-analysis": [
+              {
+                "id": "",
+                "title": "Tasks file lacks phase organization",
+                "severity": "MEDIUM",
+                "location": "Tasks",
+                "description": "",
+                "recommendation": "Group tasks into phases for better organization",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ],
+            "integration-points": [],
+            "requirements-completeness": [
+              {
+                "id": "",
+                "title": "Spec lacks cross-references section: openspec/changes/minimal-approved/specs/comp/spec.md",
+                "severity": "LOW",
+                "location": "Traceability",
+                "description": "",
+                "recommendation": "Add Cross-References section linking to dependencies and related specs",
+                "evidence": "",
+                "affected_component": ""
+              },
+              {
+                "id": "",
+                "title": "Spec lacks code examples: openspec/changes/minimal-approved/specs/comp/spec.md",
+                "severity": "LOW",
+                "location": "Testability",
+                "description": "",
+                "recommendation": "Add code examples to illustrate expected behavior",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ],
+            "user-experience": [
+              {
+                "id": "",
+                "title": "AGENTS.md documentation not found",
+                "severity": "LOW",
+                "location": "Documentation",
+                "description": "",
+                "recommendation": "Create or update AGENTS.md with agent usage instructions",
+                "evidence": "",
+                "affected_component": ""
+              }
+            ]
+          },
+          "all_findings": [
+            {
+              "id": "",
+              "title": "Feature lacks specification: user-visible",
+              "severity": "HIGH",
+              "location": "Coverage",
+              "description": "",
+              "recommendation": "Create specs/user-visible/spec.md with requirements",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Feature lacks specification: too-brief",
+              "severity": "HIGH",
+              "location": "Coverage",
+              "description": "",
+              "recommendation": "Create specs/too-brief/spec.md with requirements",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec exists but feature not mentioned in proposal: comp",
+              "severity": "LOW",
+              "location": "Coverage",
+              "description": "",
+              "recommendation": "Either add feature to proposal or remove orphaned spec",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Tasks file lacks phase organization",
+              "severity": "MEDIUM",
+              "location": "Tasks",
+              "description": "",
+              "recommendation": "Group tasks into phases for better organization",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec lacks cross-references section: openspec/changes/minimal-approved/specs/comp/spec.md",
+              "severity": "LOW",
+              "location": "Traceability",
+              "description": "",
+              "recommendation": "Add Cross-References section linking to dependencies and related specs",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "Spec lacks code examples: openspec/changes/minimal-approved/specs/comp/spec.md",
+              "severity": "LOW",
+              "location": "Testability",
+              "description": "",
+              "recommendation": "Add code examples to illustrate expected behavior",
+              "evidence": "",
+              "affected_component": ""
+            },
+            {
+              "id": "",
+              "title": "AGENTS.md documentation not found",
+              "severity": "LOW",
+              "location": "Documentation",
+              "description": "",
+              "recommendation": "Create or update AGENTS.md with agent usage instructions",
+              "evidence": "",
+              "affected_component": ""
+            }
+          ],
+          "consolidated_counts": {
+            "critical": 0,
+            "high": 2,
+            "medium": 1,
+            "low": 4
+          },
+          "summary": "",
+          "overall_score": 51,
+          "overall_status": "BLOCKED"
+        }
+    minimal_spec_test.go:62: expected APPROVED but got BLOCKED (score: 51)
+--- FAIL: TestOrchestrator_MinimalSpecApproved (0.01s)
+FAIL
+FAIL	github.com/drift-guard/core/pkg/review	0.027s
+FAIL

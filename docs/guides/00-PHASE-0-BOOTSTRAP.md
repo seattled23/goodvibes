@@ -34,7 +34,7 @@ gh search repos "openspec orchestration" --language=go
 gh search code "TaskGraph" "orchestration" --language=go
 
 # Check your project history
-cd /home/swarm/autocode-real
+cd /home/swarm/goodvibes
 git log --all --full-history --source --grep="openspec" -i
 git log --all --full-history --source --grep="orchestration" -i
 
@@ -86,16 +86,16 @@ See Phase 1 guide for detailed interface specifications.
 
 ### Current State
 - `go.mod` declares: `github.com/seattled23/ssot-system`
-- Working directory: `/home/swarm/autocode-real/`
-- Target module path: `github.com/seattled23/autocode-real`
+- Working directory: `/home/swarm/goodvibes/`
+- Target module path: `github.com/seattled23/goodvibes`
 
 ### Resolution: Standalone Module Path
 
 ```bash
-cd /home/swarm/autocode-real
+cd /home/swarm/goodvibes
 
 # Update module path to be submodule of parent
-go mod edit -module github.com/seattled23/autocode-real
+go mod edit -module github.com/seattled23/goodvibes
 
 # Verify
 go mod tidy
@@ -104,14 +104,14 @@ go mod verify
 
 **Update all import statements in documentation:**
 - Old: `github.com/seattled23/ssot-system/pkg/ssot`
-- New: `github.com/seattled23/autocode-real/pkg/ssot`
+- New: `github.com/seattled23/goodvibes/pkg/ssot`
 
 ---
 
 ## Step 3: Install Dependencies (15 minutes)
 
 ```bash
-cd /home/swarm/autocode-real
+cd /home/swarm/goodvibes
 
 # Core dependencies
 go get github.com/google/uuid@latest                # ID generation
@@ -329,7 +329,7 @@ package testutil
 import (
     "testing"
 
-    "github.com/seattled23/autocode-real/pkg/ssot"
+    "github.com/seattled23/goodvibes/pkg/ssot"
 )
 
 // SetupTestDB creates an in-memory SQLite database for testing
@@ -402,7 +402,7 @@ func TestSetupTestDB(t *testing.T) {
 ### 5.1: Initialize Cobra CLI
 
 ```bash
-cd /home/swarm/autocode-real
+cd /home/swarm/goodvibes
 
 # Initialize main command
 mkdir -p cmd/ssot
@@ -461,7 +461,7 @@ package main
 import (
     "fmt"
 
-    "github.com/seattled23/autocode-real/pkg/ssot"
+    "github.com/seattled23/goodvibes/pkg/ssot"
     "github.com/spf13/cobra"
 )
 
@@ -517,7 +517,7 @@ func runInit(cmd *cobra.Command, args []string) error {
 ### 5.3: Build and Test CLI
 
 ```bash
-cd /home/swarm/autocode-real
+cd /home/swarm/goodvibes
 
 # Build
 go build -o bin/ssot ./cmd/ssot
@@ -650,7 +650,7 @@ package ssot
 import (
     "context"
 
-    "github.com/seattled23/autocode-real/pkg/ssot/storage"
+    "github.com/seattled23/goodvibes/pkg/ssot/storage"
 )
 
 // SSOT provides the Single Source of Truth interface
@@ -862,7 +862,7 @@ chmod +x scripts/validate-bootstrap.sh
 **Justification:** [Explain decision]
 
 ### Module Path
-- Final module path: `github.com/seattled23/autocode-real`
+- Final module path: `github.com/seattled23/goodvibes`
 - All imports updated: ✅
 
 ## Deliverables

@@ -1,0 +1,8 @@
+{"Time":"2025-12-27T19:39:03.592480658-08:00","Action":"start","Package":"github.com/drift-guard/core/pkg/review"}
+{"Time":"2025-12-27T19:39:03.596382878-08:00","Action":"run","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache"}
+{"Time":"2025-12-27T19:39:03.596475848-08:00","Action":"output","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache","Output":"=== RUN   TestFileSystemCache\n"}
+{"Time":"2025-12-27T19:39:03.596510948-08:00","Action":"output","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache","Output":"    cache_phase2_test.go:12: starting TestFileSystemCache\n"}
+{"Time":"2025-12-27T19:39:03.597371438-08:00","Action":"output","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache","Output":"    cache_phase2_test.go:15: tempdir created: /tmp/cachetest2700304591\n"}
+{"Time":"2025-12-27T19:39:03.597433988-08:00","Action":"output","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache","Output":"    cache_phase2_test.go:23: creating instruction file: /tmp/cachetest2700304591/mock-agent.instructions.md\n"}
+{"Time":"2025-12-27T19:39:03.604138628-08:00","Action":"output","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache","Output":"    cache_phase2_test.go:27: creating filesystem cache at: /tmp/cachetest2700304591\n"}
+{"Time":"2025-12-27T19:39:03.609723038-08:00","Action":"output","Package":"github.com/drift-guard/core/pkg/review","Test":"TestFileSystemCache","Output":"    cache_phase2_test.go:37: saving report to cache for agent mock-agent\n"}

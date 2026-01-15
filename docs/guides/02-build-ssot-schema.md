@@ -722,3 +722,5 @@ Once Phase 2 is complete and validated:
 - Use transactions for consistency
 - Index heavily for query performance
 - Keep JSON flexible for schema evolution
+- **Audit Requirement:** Check [KNOWN_ISSUES.md](../KNOWN_ISSUES.md) for active schema divergence or technical debt before modifying tables.
+

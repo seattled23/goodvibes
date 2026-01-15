@@ -65,7 +65,7 @@ All original contributions from AutoCode-Real are available under the MIT Licens
 ## Contact
 
 For attribution questions or corrections, please open an issue at:
-https://github.com/seattled23/autocode-real/issues
+https://github.com/seattled23/goodvibes/issues
 
 ---
 

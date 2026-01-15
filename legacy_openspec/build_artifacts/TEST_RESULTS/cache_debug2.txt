@@ -1,0 +1,8 @@
+=== RUN   TestFileSystemCache
+    cache_phase2_test.go:12: starting TestFileSystemCache
+    cache_phase2_test.go:15: tempdir created: /tmp/cachetest2633385953
+    cache_phase2_test.go:23: creating instruction file: /tmp/cachetest2633385953/mock-agent.instructions.md
+    cache_phase2_test.go:27: creating filesystem cache at: /tmp/cachetest2633385953
+    cache_phase2_test.go:37: saving report to cache for agent mock-agent
+DEBUG: SaveCached start for agent mock-agent
+DEBUG: SaveCached wrote file /tmp/cachetest2633385953/.review-cache/agents/mock-agent-&{[6a09e667 bb67.json

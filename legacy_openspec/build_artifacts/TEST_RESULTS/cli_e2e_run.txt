@@ -1,0 +1,10 @@
+=== RUN   TestReviewCmd_E2E_ExitCodes
+=== RUN   TestReviewCmd_E2E_ExitCodes/approved
+=== RUN   TestReviewCmd_E2E_ExitCodes/blocked
+=== RUN   TestReviewCmd_E2E_ExitCodes/needs_work
+--- PASS: TestReviewCmd_E2E_ExitCodes (1.14s)
+    --- PASS: TestReviewCmd_E2E_ExitCodes/approved (0.01s)
+    --- PASS: TestReviewCmd_E2E_ExitCodes/blocked (0.01s)
+    --- PASS: TestReviewCmd_E2E_ExitCodes/needs_work (0.04s)
+PASS
+ok  	github.com/drift-guard/core/cmd/cli	1.166s
