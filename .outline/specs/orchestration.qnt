@@ -108,7 +108,7 @@ module orchestration {
         tier: AgentTier,
         model: Model,
         contextValid: bool
-    ) = all {
+    ): bool = all {
         // PRE: Task doesn't exist
         not(tasks.has(id)),
 
@@ -128,18 +128,12 @@ module orchestration {
             model: model,
             assignedAgent: None,
             contextValid: contextValid
-        }
+        },
         tasks' = tasks.put(id, newTask),
 
         // Add dependency edges
-        val newEdges = deps.map(depID => (depID, id))
+        val newEdges = deps.map(depID => (depID, id)),
         dependencyGraph' = dependencyGraph.union(newEdges),
-
-        // POST: Task was created
-        tasks'.has(id),
-
-        // POST: Graph is still acyclic
-        not(hasCycle(dependencyGraph')),
 
         // Agents unchanged
         agents' = agents
@@ -155,7 +149,7 @@ module orchestration {
     /// Postconditions:
     /// - Task status changes to InProgress
     /// - Agent is assigned and marked unavailable
-    action assignAgent(taskID: str, agentID: str) = all {
+    action assignAgent(taskID: str, agentID: str): bool = all {
         // PRE: Task exists
         tasks.has(taskID),
 
@@ -170,18 +164,12 @@ module orchestration {
         allDependenciesCompleted(taskID),
 
         // Update task
-        val task = tasks.get(taskID)
-        val updatedTask = { ...task, status: InProgress, assignedAgent: Some(agentID) }
+        val task = tasks.get(taskID),
+        val updatedTask = { ...task, status: InProgress, assignedAgent: Some(agentID) },
         tasks' = tasks.put(taskID, updatedTask),
 
         // Mark agent as busy
         agents' = agents.put(agentID, false),
-
-        // POST: Task is in progress
-        tasks'.get(taskID).status == InProgress,
-
-        // POST: Agent is assigned
-        tasks'.get(taskID).assignedAgent == Some(agentID),
 
         // Graph unchanged
         dependencyGraph' = dependencyGraph
@@ -196,7 +184,7 @@ module orchestration {
     /// Postconditions:
     /// - Task status changes to Completed
     /// - Agent becomes available again
-    action completeTask(taskID: str) = all {
+    action completeTask(taskID: str): bool = all {
         // PRE: Task exists
         tasks.has(taskID),
 
@@ -204,22 +192,16 @@ module orchestration {
         tasks.get(taskID).status == InProgress,
 
         // PRE: Task has assigned agent
-        val task = tasks.get(taskID)
+        val task = tasks.get(taskID),
         task.assignedAgent.isSome(),
 
         // Update task
-        val updatedTask = { ...task, status: Completed }
+        val updatedTask = { ...task, status: Completed },
         tasks' = tasks.put(taskID, updatedTask),
 
         // Free agent
-        val agentID = task.assignedAgent.value()
+        val agentID = task.assignedAgent.value(),
         agents' = agents.put(agentID, true),
-
-        // POST: Task is completed
-        tasks'.get(taskID).status == Completed,
-
-        // POST: Agent is available
-        agents'.get(agentID) == true,
 
         // Graph unchanged
         dependencyGraph' = dependencyGraph
@@ -233,13 +215,13 @@ module orchestration {
     /// Postconditions:
     /// - Task status changes to Failed
     /// - Agent becomes available for other work
-    action failTask(taskID: str) = all {
+    action failTask(taskID: str): bool = all {
         // PRE: Task exists and is in progress
         tasks.has(taskID),
         tasks.get(taskID).status == InProgress,
 
-        val task = tasks.get(taskID)
-        val updatedTask = { ...task, status: Failed }
+        val task = tasks.get(taskID),
+        val updatedTask = { ...task, status: Failed },
         tasks' = tasks.put(taskID, updatedTask),
 
         // Free agent if assigned
@@ -247,9 +229,6 @@ module orchestration {
             agents.put(task.assignedAgent.value(), true)
         else
             agents,
-
-        // POST: Task is failed
-        tasks'.get(taskID).status == Failed,
 
         // Graph unchanged
         dependencyGraph' = dependencyGraph

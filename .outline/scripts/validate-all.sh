@@ -106,16 +106,16 @@ validate_layer1() {
         return 11
     fi
 
-    # Type-check all Idris files
+    # Type-check all Idris files (run from src directory for correct module paths)
     log_info "  → Type-checking Orchestration/Graph.idr..."
-    if ! idris2 --check .outline/proofs/idris/src/Orchestration/Graph.idr; then
+    if ! (cd .outline/proofs/idris/src && idris2 --check Orchestration/Graph.idr); then
         log_error "Layer 1: Orchestration/Graph.idr type check failed"
         LAYER_RESULTS+=("Layer 1: FAILED (Graph.idr)")
         return 11
     fi
 
     log_info "  → Type-checking Atomics/Context.idr..."
-    if ! idris2 --check .outline/proofs/idris/src/Atomics/Context.idr; then
+    if ! (cd .outline/proofs/idris/src && idris2 --check Atomics/Context.idr); then
         log_error "Layer 1: Atomics/Context.idr type check failed"
         LAYER_RESULTS+=("Layer 1: FAILED (Context.idr)")
         return 11

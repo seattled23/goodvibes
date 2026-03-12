@@ -116,5 +116,5 @@ toposortDeterministic : (g : Graph n) ->
                         (order2 : Vect n TaskID) ->
                         TopologicalOrder g order1 ->
                         TopologicalOrder g order2 ->
-                        (equivalentModuloIndependent : Type)  -- Simplified
+                        Type  -- Simplified: return type (proof that orderings are equivalent)
 toposortDeterministic = ?toposortDeterministic_impl

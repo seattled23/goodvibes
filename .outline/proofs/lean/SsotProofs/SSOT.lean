@@ -5,13 +5,13 @@ structure Artifact where
   state : String
   deriving DecidableEq
 
-def Store := List Artifact
+abbrev Store := List Artifact
 
 def uniqueIds (s : Store) : Prop :=
-  ∀ a b, a ∈ s → b ∈ s → a.id = b.id → a = b
+  ∀ (a : Artifact) (b : Artifact), a ∈ s → b ∈ s → a.id = b.id → a = b
 
 theorem insert_preserves_unique (s : Store) (newArt : Artifact) :
-  uniqueIds s → (∀ a ∈ s, a.id ≠ newArt.id) → uniqueIds (newArt :: s) := by
+  uniqueIds s → (∀ (a : Artifact), a ∈ s → a.id ≠ newArt.id) → uniqueIds (newArt :: s) := by
   intro h_unique h_new
   intro a b ha hb hid
   simp at ha hb
@@ -19,6 +19,11 @@ theorem insert_preserves_unique (s : Store) (newArt : Artifact) :
   | inl ha_eq =>
     cases hb with
     | inl hb_eq => rw [ha_eq, hb_eq]
+    | inr hb_in =>
+      rw [ha_eq] at hid
+      have : newArt.id ≠ b.id := (h_new b hb_in).symm
+      rw [←hid] at this
+      contradiction
   | inr ha_in =>
     cases hb with
     | inl hb_eq =>

@@ -1,6 +1,7 @@
 package adapters
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/seattled23/goodvibes/pkg/orchestration"
@@ -61,4 +62,114 @@ func TestSQLRegistryAdapter(t *testing.T) {
 	// Test GetByType
 	typeList := adapter.GetByType(orchestration.ArtifactCode)
 	assert.Len(t, typeList, 1)
+}
+
+func TestSQLRegistryAdapterAllStates(t *testing.T) {
+	testSSOT, err := ssot.New(":memory:")
+	require.NoError(t, err)
+	defer testSSOT.Close()
+
+	adapter := NewSQLRegistryAdapter(testSSOT.Storage())
+
+	states := []orchestration.ArtifactState{
+		orchestration.StatePlanned,
+		orchestration.StateInProgress,
+		orchestration.StateCompleted,
+		orchestration.StateFailed,
+		orchestration.StateValidated,
+	}
+
+	for i, state := range states {
+		artifact := &MockArtifact{
+			id:    fmt.Sprintf("test-%d", i),
+			name:  fmt.Sprintf("Artifact %d", i),
+			desc:  fmt.Sprintf("State: %v", state),
+			aType: orchestration.ArtifactCode,
+			state: state,
+		}
+
+		err := adapter.Register(artifact)
+		require.NoError(t, err, "Failed to register artifact with state %v", state)
+
+		// Verify retrieval
+		got, err := adapter.Get(artifact.ID())
+		require.NoError(t, err)
+		assert.Equal(t, artifact.ID(), got.ID())
+		assert.Equal(t, artifact.Name(), got.Name())
+	}
+
+	// All artifacts should be in the list
+	list := adapter.List()
+	assert.Len(t, list, len(states))
+}
+
+func TestSQLRegistryAdapterDifferentTypes(t *testing.T) {
+	testSSOT, err := ssot.New(":memory:")
+	require.NoError(t, err)
+	defer testSSOT.Close()
+
+	adapter := NewSQLRegistryAdapter(testSSOT.Storage())
+
+	types := []orchestration.ArtifactType{
+		orchestration.ArtifactCode,
+		orchestration.ArtifactTest,
+		orchestration.ArtifactDoc,
+	}
+
+	for i, aType := range types {
+		artifact := &MockArtifact{
+			id:    fmt.Sprintf("test-type-%d", i),
+			name:  fmt.Sprintf("Type %v", aType),
+			desc:  "Testing different types",
+			aType: aType,
+			state: orchestration.StatePlanned,
+		}
+
+		err := adapter.Register(artifact)
+		require.NoError(t, err)
+	}
+
+	// Test GetByType for each type
+	for _, aType := range types {
+		typeList := adapter.GetByType(aType)
+		assert.Len(t, typeList, 1, "Expected 1 artifact of type %v", aType)
+	}
+}
+
+func TestSQLRegistryAdapterEmptyList(t *testing.T) {
+	testSSOT, err := ssot.New(":memory:")
+	require.NoError(t, err)
+	defer testSSOT.Close()
+
+	adapter := NewSQLRegistryAdapter(testSSOT.Storage())
+
+	// Test List on empty registry
+	list := adapter.List()
+	assert.Empty(t, list)
+
+	// Test GetByType on empty registry
+	typeList := adapter.GetByType(orchestration.ArtifactCode)
+	assert.Empty(t, typeList)
+}
+
+func TestSQLRegistryAdapterGetNonExistent(t *testing.T) {
+	testSSOT, err := ssot.New(":memory:")
+	require.NoError(t, err)
+	defer testSSOT.Close()
+
+	adapter := NewSQLRegistryAdapter(testSSOT.Storage())
+
+	// Try to get non-existent artifact
+	_, err = adapter.Get("non-existent-id")
+	assert.Error(t, err)
+}
+
+func TestNewSQLRegistryAdapter(t *testing.T) {
+	testSSOT, err := ssot.New(":memory:")
+	require.NoError(t, err)
+	defer testSSOT.Close()
+
+	adapter := NewSQLRegistryAdapter(testSSOT.Storage())
+	assert.NotNil(t, adapter)
+	assert.NotNil(t, adapter.storage)
 }

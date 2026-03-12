@@ -12,7 +12,10 @@ echo ""
 
 # Check dependencies
 echo "2. Checking dependencies..."
-cd goodvibes
+# Determine if we're in goodvibes directory or parent
+if [ ! -f "go.mod" ]; then
+    cd goodvibes
+fi
 go mod verify
 echo "✅ Dependencies verified"
 echo ""
