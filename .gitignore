@@ -1,54 +1,63 @@
+
+#
+# .idea/
+# .vscode/
 # Binaries
-bin/
-*.exe
-*.dll
-*.so
-*.dylib
-
-# Test binaries
-*.test
-
+# Binaries for programs and plugins
+# Build artifacts
+# Cleanup/Remediation documentation (contains proprietary references)
+# Code coverage profiles and other test artifacts
 # Coverage
-*.out
-coverage.html
-
+# Dependency directories (remove the comment below to include it)
+# Editor/IDE
+# GNU Global tags
+# Go workspace file
 # Go workspace files
-go.work
-go.work.sum
-
 # IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
+# If you prefer the allow list template instead of the deny list, see community template:
 # OS
-.DS_Store
-Thumbs.db
-
 # SSOT databases (POC/dev only)
+# Task files (generated)
+# Temporary files
+# Test binaries
+# Test binary, built with `go test -c`
+# env file
+# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
+# vendor/
+*.coverprofile
 *.db
 *.db-shm
 *.db-wal
-ssot.db*
-poc.db*
-
-# Task files (generated)
-tasks/*.json
-
-# Build artifacts
-dist/
-build/
-
-# Temporary files
-tmp/
-temp/
-
-# Cleanup/Remediation documentation (contains proprietary references)
-REMEDIATION-COMPLETE.md
-SEPARATION-AND-ATTRIBUTION-PLAN.md
-# GNU Global tags
+*.dll
+*.dylib
+*.exe
+*.exe~
+*.out
+*.so
+*.swo
+*.swp
+*.test
+*~
+.DS_Store
+.env
+.idea/
+.vscode/
 GPATH
 GRTAGS
 GTAGS
+REMEDIATION-COMPLETE.md
+SEPARATION-AND-ATTRIBUTION-PLAN.md
+Thumbs.db
+bin/
+build/
+coverage.*
+coverage.html
+dist/
+go.work
+go.work.sum
+poc.db*
+profile.cov
+ssot.db*
+tasks/*.json
+temp/
+tmp/
